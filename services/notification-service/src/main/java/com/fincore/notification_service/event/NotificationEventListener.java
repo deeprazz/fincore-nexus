@@ -80,6 +80,13 @@ public class NotificationEventListener {
     private void handleEvent(String topic, String payload, NotificationHandler handler) {
         try {
             JsonNode node = objectMapper.readTree(payload);
+            if (node != null && node.isTextual()) {
+                node = objectMapper.readTree(node.asText());
+            }
+            if (node == null || node.isMissingNode() || node.isNull()) {
+                log.warn("Skipping empty event payload on topic {}", topic);
+                return;
+            }
             String idKey = topic + ":" + node.path("correlationId").asText(node.path("utr").asText(UUID.randomUUID().toString()));
             if (processedEventRepository.existsByIdempotencyKey(idKey)) {
                 log.info("Already processed notification for key {}", idKey);

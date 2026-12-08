@@ -66,4 +66,19 @@ class NotificationEventListenerTest {
         verify(notificationService, never()).sendNotification(any(), any(), anyString(), anyString(), anyString(), anyString());
         verify(processedEventRepository, never()).save(any(ProcessedEvent.class));
     }
+
+    @Test
+    void testOnKycApproved_handlesRawAndDoubleEncodedJsonPayloads() {
+        String customerId = UUID.randomUUID().toString();
+        String kycJson = """
+            "{\\"kycApplicationId\\":\\"%s\\",\\"customerId\\":\\"%s\\",\\"fullName\\":\\"Jane Doe\\",\\"correlationId\\":\\"kyc-test-1\\"}"
+            """.formatted(UUID.randomUUID(), customerId);
+
+        when(processedEventRepository.existsByIdempotencyKey("kyc.approved:kyc-test-1")).thenReturn(false);
+
+        listener.onKycApproved(kycJson);
+
+        verify(notificationService).sendNotification(eq(UUID.fromString(customerId)), eq(NotificationChannel.SMS), anyString(), eq("KYC Approved"), contains("Jane Doe"), eq("KYC_APPROVED"));
+        verify(notificationService).sendNotification(eq(UUID.fromString(customerId)), eq(NotificationChannel.EMAIL), anyString(), eq("KYC Verification Success"), contains("Jane Doe"), eq("KYC_APPROVED"));
+    }
 }

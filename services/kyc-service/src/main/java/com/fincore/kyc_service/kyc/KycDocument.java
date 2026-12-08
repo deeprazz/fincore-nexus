@@ -1,15 +1,19 @@
 package com.fincore.kyc_service.kyc;
 
 import jakarta.persistence.*;
+import org.springframework.data.domain.Persistable;
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
 @Table(name = "kyc_document")
-public class KycDocument {
+public class KycDocument implements Persistable<UUID> {
 
     @Id
     private UUID id;
+
+    @Transient
+    private boolean newEntity = true;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "kyc_application_id", nullable = false)
@@ -65,4 +69,11 @@ public class KycDocument {
 
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
+
+    @Override
+    public boolean isNew() { return newEntity; }
+
+    @PostPersist
+    @PostLoad
+    void markNotNew() { this.newEntity = false; }
 }

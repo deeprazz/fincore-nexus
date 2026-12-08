@@ -5,9 +5,13 @@ import KycDetailModal from "./KycDetailModal";
 import EmptyState from "../../components/ui/EmptyState";
 
 export default function KycReviewQueue({ applications = [], onRefresh, onNewApplication }) {
-  const [filter, setFilter] = useState("PENDING_REVIEW");
+  const [filter, setFilter] = useState("ALL");
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedApp, setSelectedApp] = useState(null);
+
+  const pendingCount = applications.filter((a) => a.status === "PENDING_REVIEW").length;
+  const approvedCount = applications.filter((a) => a.status === "APPROVED").length;
+  const rejectedCount = applications.filter((a) => a.status === "REJECTED").length;
 
   const filtered = applications.filter((app) => {
     const matchesFilter = filter === "ALL" || app.status === filter;
@@ -25,10 +29,10 @@ export default function KycReviewQueue({ applications = [], onRefresh, onNewAppl
       <div className="kyc-filter-bar">
         <div className="kyc-filter-tabs">
           {[
-            { id: "PENDING_REVIEW", label: "Review Queue", icon: Clock },
-            { id: "ALL", label: "All Records", icon: UserCheck },
-            { id: "APPROVED", label: "Approved", icon: CheckCircle2 },
-            { id: "REJECTED", label: "Rejected", icon: XCircle },
+            { id: "ALL", label: `All Records (${applications.length})`, icon: UserCheck },
+            { id: "PENDING_REVIEW", label: `Review Queue (${pendingCount})`, icon: Clock },
+            { id: "APPROVED", label: `Approved (${approvedCount})`, icon: CheckCircle2 },
+            { id: "REJECTED", label: `Rejected (${rejectedCount})`, icon: XCircle },
           ].map((tab) => {
             const Icon = tab.icon;
             const active = filter === tab.id;

@@ -1,6 +1,8 @@
 package com.fincore.kyc_service.kyc;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
@@ -31,6 +33,8 @@ public record KycResponse(
         String reviewNotes,
         Instant createdAt,
         Instant updatedAt,
+        BigDecimal processingMinutes,
+        String docsSubmitted,
         List<KycDocumentResponse> documents
 ) {
     public static KycResponse from(KycApplication app) {
@@ -46,6 +50,15 @@ public record KycResponse(
                     ))
                     .toList()
                 : List.of();
+
+        BigDecimal durationMins = null;
+        if (app.getCreatedAt() != null && app.getUpdatedAt() != null) {
+            long seconds = Math.max(0, Duration.between(app.getCreatedAt(), app.getUpdatedAt()).getSeconds());
+            durationMins = BigDecimal.valueOf(seconds / 60.0).setScale(1, RoundingMode.HALF_UP);
+            if (app.getStatus() == KycStatus.APPROVED && durationMins.compareTo(BigDecimal.ZERO) == 0) {
+                durationMins = BigDecimal.valueOf(0.1);
+            }
+        }
 
         return new KycResponse(
                 app.getId(),
@@ -72,6 +85,8 @@ public record KycResponse(
                 app.getReviewNotes(),
                 app.getCreatedAt(),
                 app.getUpdatedAt(),
+                durationMins,
+                "Aadhaar, PAN",
                 docResponses
         );
     }

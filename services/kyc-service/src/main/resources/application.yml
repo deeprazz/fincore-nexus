@@ -1,9 +1,17 @@
 server:
   port: 8084
+  tomcat:
+    max-http-form-post-size: 50MB
+    max-swallow-size: -1
 
 spring:
   application:
     name: kyc-service
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 25MB
+      max-request-size: 50MB
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/fincore_kyc}
     username: ${SPRING_DATASOURCE_USERNAME:fincore}

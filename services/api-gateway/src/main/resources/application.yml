@@ -1,9 +1,15 @@
 server:
   port: 8080
+  tomcat:
+    max-http-form-post-size: 50MB
+    max-swallow-size: -1
 
 spring:
   application:
     name: api-gateway
+  servlet:
+    multipart:
+      enabled: false
   data:
     redis:
       host: ${REDIS_HOST:localhost}

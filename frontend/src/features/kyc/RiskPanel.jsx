@@ -2,18 +2,15 @@ import React from "react";
 import { Shield, AlertTriangle, CheckCircle, XCircle } from "lucide-react";
 
 export function RiskBadge({ level }) {
+  const normalized = String(level || "LOW").toUpperCase();
   const config = {
-    LOW: { bg: "bg-emerald-50 text-emerald-700 border-emerald-200", label: "Low Risk" },
-    MEDIUM: { bg: "bg-amber-50 text-amber-700 border-amber-200", label: "Medium Risk" },
-    HIGH: { bg: "bg-rose-50 text-rose-700 border-rose-200", label: "High Risk" },
+    LOW: { cls: "kyc-pill kyc-pill-pass", label: "Low Risk" },
+    MEDIUM: { cls: "kyc-pill kyc-pill-warn", label: "Medium Risk" },
+    HIGH: { cls: "kyc-pill kyc-pill-fail", label: "High Risk" },
   };
 
-  const c = config[level] || config.LOW;
-  return (
-    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${c.bg}`}>
-      {c.label}
-    </span>
-  );
+  const c = config[normalized] || config.LOW;
+  return <span className={c.cls}>{c.label}</span>;
 }
 
 export default function RiskPanel({ application }) {
@@ -33,79 +30,79 @@ export default function RiskPanel({ application }) {
     : ["No adverse risk indicators identified."];
 
   return (
-    <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center space-x-2">
-          <Shield className="w-5 h-5 text-indigo-600" />
-          <h3 className="font-semibold text-slate-800">Risk & Compliance Assessment</h3>
+    <div className="kyc-subpanel">
+      <div className="kyc-subpanel-header">
+        <div className="kyc-subpanel-title">
+          <Shield className="w-5 h-5 text-indigo-400" />
+          <h3>Risk &amp; Compliance Assessment</h3>
         </div>
         <RiskBadge level={riskLevel} />
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {/* Risk Score */}
-        <div className="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
-          <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Calculated Risk Score</p>
-          <div className="flex items-baseline mt-1 space-x-2">
-            <span className="text-2xl font-bold text-slate-900">{Number(riskScore).toFixed(2)}</span>
-            <span className="text-xs text-slate-500 font-medium">({scorePct}%)</span>
+      <div className="kyc-risk-grid">
+        <div className="kyc-inner-box">
+          <p className="kyc-label-xs">Calculated Risk Score</p>
+          <div className="kyc-score-line">
+            <span className="kyc-score-big">{Number(riskScore).toFixed(2)}</span>
+            <span className="kyc-muted-sm">({scorePct}%)</span>
           </div>
-          <div className="w-full bg-slate-200 rounded-full h-1.5 mt-2 overflow-hidden">
+          <div className="kyc-progress-track">
             <div
-              className={`h-1.5 rounded-full ${
-                riskLevel === "HIGH" ? "bg-rose-500" : riskLevel === "MEDIUM" ? "bg-amber-500" : "bg-emerald-500"
+              className={`kyc-progress-fill ${
+                riskLevel === "HIGH"
+                  ? "kyc-fill-rose"
+                  : riskLevel === "MEDIUM"
+                  ? "kyc-fill-amber"
+                  : "kyc-fill-emerald"
               }`}
               style={{ width: `${Math.min(100, Math.max(5, scorePct))}%` }}
             />
           </div>
         </div>
 
-        {/* PEP Check */}
-        <div className="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
-          <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">PEP Screening</p>
-          <div className="flex items-center mt-2 space-x-2">
+        <div className="kyc-inner-box">
+          <p className="kyc-label-xs">PEP Screening</p>
+          <div className="kyc-liveness-row">
             {pepMatch ? (
               <>
-                <AlertTriangle className="w-5 h-5 text-amber-500" />
-                <span className="text-sm font-semibold text-amber-700">PEP Identified</span>
+                <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0" />
+                <span className="kyc-text-warn">PEP Identified</span>
               </>
             ) : (
               <>
-                <CheckCircle className="w-5 h-5 text-emerald-500" />
-                <span className="text-sm font-semibold text-emerald-700">Clean / No Match</span>
+                <CheckCircle className="w-5 h-5 text-emerald-500 shrink-0" />
+                <span className="kyc-text-pass">Clean / No Match</span>
               </>
             )}
           </div>
-          <p className="text-xs text-slate-400 mt-1">Politically Exposed Persons registry</p>
+          <p className="kyc-caption">Politically Exposed Persons registry</p>
         </div>
 
-        {/* Sanctions Check */}
-        <div className="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
-          <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">Sanctions Watchlist</p>
-          <div className="flex items-center mt-2 space-x-2">
+        <div className="kyc-inner-box">
+          <p className="kyc-label-xs">Sanctions Watchlist</p>
+          <div className="kyc-liveness-row">
             {sanctionsMatch ? (
               <>
-                <XCircle className="w-5 h-5 text-rose-500" />
-                <span className="text-sm font-semibold text-rose-700">Watchlist Match</span>
+                <XCircle className="w-5 h-5 text-rose-500 shrink-0" />
+                <span className="kyc-text-fail">Watchlist Match</span>
               </>
             ) : (
               <>
-                <CheckCircle className="w-5 h-5 text-emerald-500" />
-                <span className="text-sm font-semibold text-emerald-700">Clear / Unrestricted</span>
+                <CheckCircle className="w-5 h-5 text-emerald-500 shrink-0" />
+                <span className="kyc-text-pass">Clear / Unrestricted</span>
               </>
             )}
           </div>
-          <p className="text-xs text-slate-400 mt-1">Global OFAC/UN sanctions database</p>
+          <p className="kyc-caption">Global OFAC/UN sanctions database</p>
         </div>
       </div>
 
-      {/* Risk Reasons */}
-      <div className="pt-2">
-        <p className="text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Evaluated Risk Factors</p>
-        <ul className="space-y-1.5">
+      <div className="kyc-reasons-box">
+        <p className="kyc-label-xs">Evaluated Risk Factors</p>
+        <ul className="kyc-reasons-list">
           {reasonsList.map((reason, idx) => (
-            <li key={idx} className="flex items-start text-xs text-slate-600">
-              <span className="w-1.5 h-1.5 rounded-full bg-slate-400 mt-1.5 mr-2 shrink-0" />
+            <li key={idx}>
+              <span className="kyc-reason-dot" />
               <span>{reason}</span>
             </li>
           ))}

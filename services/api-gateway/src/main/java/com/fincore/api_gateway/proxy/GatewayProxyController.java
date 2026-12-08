@@ -80,11 +80,21 @@ public class GatewayProxyController {
                 .uri(URI.create(targetUrlString))
                 .timeout(Duration.ofSeconds(30));
 
-        // Copy incoming headers
+        // Copy incoming headers (skip hop-by-hop and JDK HttpClient-restricted headers)
         Enumeration<String> headerNames = request.getHeaderNames();
         while (headerNames.hasMoreElements()) {
             String name = headerNames.nextElement();
-            if ("host".equalsIgnoreCase(name) || "content-length".equalsIgnoreCase(name) || "connection".equalsIgnoreCase(name)) {
+            String lower = name.toLowerCase(Locale.ROOT);
+            if ("host".equals(lower)
+                    || "content-length".equals(lower)
+                    || "connection".equals(lower)
+                    || "upgrade".equals(lower)
+                    || "http2-settings".equals(lower)
+                    || "keep-alive".equals(lower)
+                    || "transfer-encoding".equals(lower)
+                    || "te".equals(lower)
+                    || "trailer".equals(lower)
+                    || "expect".equals(lower)) {
                 continue;
             }
             Enumeration<String> values = request.getHeaders(name);

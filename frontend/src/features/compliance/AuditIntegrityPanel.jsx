@@ -123,7 +123,7 @@ export default function AuditIntegrityPanel() {
                 {result.coreAuditChain?.message || "Core banking cryptographic audit ledger verified."}
               </p>
               <p className="box-meta">
-                Total Ledger Entries: {result.coreAuditChain?.totalEntries ?? result.coreAuditChain?.total_entries ?? "Synced"}
+                Total Ledger Entries: {result.coreAuditChain?.verifiedRowsCount ?? result.coreAuditChain?.totalEntries ?? result.coreAuditChain?.total_entries ?? "Synced"}
               </p>
             </div>
 

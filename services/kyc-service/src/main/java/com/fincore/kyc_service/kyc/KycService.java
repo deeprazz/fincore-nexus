@@ -142,13 +142,19 @@ public class KycService {
         app.getDocuments().add(docAadhaar);
         app.getDocuments().add(docSelfie);
 
-        // 3. Step: OCR Extraction
+        // 3. Step: Dual-Document OCR Extraction (PAN + Aadhaar)
         app.setStatus(KycStatus.OCR_DONE);
-        OcrExtractionResult ocrResult = ocrProvider.process(panBytes, "PAN_CARD", request.fullName(), rawPan);
-        app.setOcrStatus(ocrResult.success() ? "VERIFIED" : "FAILED");
-        app.setOcrConfidence(ocrResult.confidence());
-        app.setExtractedPan(ocrResult.extractedPan());
-        app.setExtractedName(ocrResult.extractedName());
+        OcrExtractionResult panOcr = ocrProvider.process(panBytes, "PAN_CARD", request.fullName(), rawPan);
+        OcrExtractionResult aadhaarOcr = ocrProvider.processAadhaar(aadhaarBytes, request.fullName(), rawAadhaar);
+        boolean dualOcrVerified = panOcr.success() && aadhaarOcr.success();
+        java.math.BigDecimal combinedConfidence = panOcr.confidence()
+                .add(aadhaarOcr.confidence())
+                .divide(java.math.BigDecimal.valueOf(2), 2, java.math.RoundingMode.HALF_UP);
+
+        app.setOcrStatus(dualOcrVerified ? "VERIFIED" : "FAILED");
+        app.setOcrConfidence(combinedConfidence);
+        app.setExtractedPan(panOcr.extractedPan());
+        app.setExtractedName(panOcr.extractedName());
 
         // 4. Step: Biometric Liveness & Face Matching
         LivenessResult liveness = livenessProvider.verifyLiveness(selfieBytes, request.livenessChallenge());
@@ -163,8 +169,8 @@ public class KycService {
         RiskAssessmentResult risk = riskAssessmentEngine.assessRisk(
                 request.fullName(),
                 request.dateOfBirth(),
-                ocrResult.success(),
-                ocrResult.confidence(),
+                dualOcrVerified,
+                combinedConfidence,
                 faceMatch.matched(),
                 faceMatch.confidenceScore(),
                 liveness.verified()
@@ -364,7 +370,7 @@ public class KycService {
             doc.setEncryptionIv(encrypted.ivBase64());
             doc.setCreatedAt(Instant.now());
 
-            return documentRepository.save(doc);
+            return doc;
         } catch (Exception e) {
             throw new RuntimeException("Failed to save and encrypt KYC document at rest", e);
         }

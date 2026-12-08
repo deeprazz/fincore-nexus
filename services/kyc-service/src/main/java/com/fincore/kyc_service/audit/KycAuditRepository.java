@@ -10,4 +10,5 @@ import java.util.Optional;
 public interface KycAuditRepository extends JpaRepository<KycAuditLog, Long> {
     Optional<KycAuditLog> findTopByOrderByIdDesc();
     List<KycAuditLog> findAllByOrderByIdAsc();
+    List<KycAuditLog> findTop100ByOrderByIdDesc();
 }

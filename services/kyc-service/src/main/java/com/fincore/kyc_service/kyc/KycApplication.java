@@ -1,6 +1,7 @@
 package com.fincore.kyc_service.kyc;
 
 import jakarta.persistence.*;
+import org.springframework.data.domain.Persistable;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -10,10 +11,13 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "kyc_application")
-public class KycApplication {
+public class KycApplication implements Persistable<UUID> {
 
     @Id
     private UUID id;
+
+    @Transient
+    private boolean newEntity = true;
 
     @Column(name = "customer_id", nullable = false)
     private UUID customerId;
@@ -177,4 +181,11 @@ public class KycApplication {
 
     public List<KycDocument> getDocuments() { return documents; }
     public void setDocuments(List<KycDocument> documents) { this.documents = documents; }
+
+    @Override
+    public boolean isNew() { return newEntity; }
+
+    @PostPersist
+    @PostLoad
+    void markNotNew() { this.newEntity = false; }
 }

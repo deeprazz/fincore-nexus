@@ -7,6 +7,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Optional;
 
@@ -22,11 +23,11 @@ public class KycAuditService {
     }
 
     @Transactional
-    public KycAuditLog logEvent(String eventType, String entityId, String performedBy, String details) {
+    public synchronized KycAuditLog logEvent(String eventType, String entityId, String performedBy, String details) {
         Optional<KycAuditLog> last = repository.findTopByOrderByIdDesc();
         String prevHash = last.map(KycAuditLog::getHash).orElse(GENESIS_HASH);
 
-        Instant now = Instant.now();
+        Instant now = Instant.now().truncatedTo(ChronoUnit.MILLIS);
         String computedHash = calculateHash(prevHash, eventType, entityId, performedBy, details, now);
 
         KycAuditLog entry = new KycAuditLog();
@@ -87,12 +88,13 @@ public class KycAuditService {
     }
 
     public static String calculateHash(String prevHash, String eventType, String entityId, String performedBy, String details, Instant createdAt) {
+        long ms = createdAt != null ? createdAt.toEpochMilli() : 0L;
         String data = (prevHash != null ? prevHash : "") + "|"
                 + (eventType != null ? eventType : "") + "|"
                 + (entityId != null ? entityId : "") + "|"
                 + (performedBy != null ? performedBy : "") + "|"
                 + (details != null ? details : "") + "|"
-                + (createdAt != null ? createdAt.toString() : "");
+                + ms;
 
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
