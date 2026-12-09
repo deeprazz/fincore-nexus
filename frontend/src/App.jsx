@@ -24,6 +24,7 @@ const PendingApprovalsPage = lazy(() => import("./features/approvals/PendingAppr
 const TransactionsPage = lazy(() => import("./features/transactions/TransactionsPage").then(m => ({ default: m.TransactionsPage })));
 const StatementPage = lazy(() => import("./features/statements/StatementPage").then(m => ({ default: m.StatementPage })));
 const AuditPage = lazy(() => import("./features/audit/AuditPage").then(m => ({ default: m.AuditPage })));
+const EmailLogsPage = lazy(() => import("./features/notifications/EmailLogsPage"));
 const SettingsPage = lazy(() => import("./features/settings/SettingsPage").then(m => ({ default: m.SettingsPage })));
 const PortalDashboard = lazy(() => import("./features/customer-portal/PortalDashboard").then(m => ({ default: m.PortalDashboard })));
 const PortalAccounts = lazy(() => import("./features/customer-portal/PortalAccounts").then(m => ({ default: m.PortalAccounts })));
@@ -72,6 +73,7 @@ export function App() {
                   <Route path="/approvals" element={<PendingApprovalsPage />} />
                   <Route path="/transactions" element={<TransactionsPage />} />
                   <Route path="/statements" element={<StatementPage />} />
+                  <Route path="/email-logs" element={<EmailLogsPage />} />
                   <Route path="/audit" element={<AuditPage />} />
                   <Route path="/settings" element={<SettingsPage />} />
                 </Route>

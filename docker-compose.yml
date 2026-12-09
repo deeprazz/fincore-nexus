@@ -92,6 +92,14 @@ services:
       postgres:
         condition: service_healthy
 
+  # Local SMTP catch-all & web inbox UI (http://localhost:8025) when Gmail SMTP isn't configured
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: fincore-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
   # ============================================================================
   # Application Microservices
   # ============================================================================
@@ -198,6 +206,13 @@ services:
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-fincore}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-fincore_dev}
       SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      MAIL_HOST: ${MAIL_HOST:-mailpit}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-no-reply@fincore-nexus.local}
+      MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-false}
+      MAIL_STARTTLS: ${MAIL_STARTTLS:-false}
     depends_on:
       postgres:
         condition: service_healthy
@@ -205,6 +220,8 @@ services:
         condition: service_healthy
       db-init:
         condition: service_completed_successfully
+      mailpit:
+        condition: service_started
 
   api-gateway:
     build:

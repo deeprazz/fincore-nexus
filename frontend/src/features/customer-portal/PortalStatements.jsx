@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { FileText, Download } from "lucide-react";
-import { getPortalStatement, exportPortalStatementCsv } from "../../api/portal";
+import { FileText, Download, Mail } from "lucide-react";
+import { getPortalStatement, exportPortalStatementCsv, emailPortalStatement } from "../../api/portal";
 import { downloadStatementPdf } from "../../utils/pdf/statementPdf";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
@@ -12,6 +12,7 @@ export function PortalStatements() {
   const [selectedAccountId, setSelectedAccountId] = useState("");
   const [statement, setStatement] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [emailing, setEmailing] = useState(false);
 
   const { auth, customerPortal } = useAuth();
   const { setError, setSuccess } = useToast();
@@ -45,6 +46,32 @@ export function PortalStatements() {
       setError(err.message || "Failed to generate statement");
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleEmailStatement() {
+    setError("");
+    setSuccess("");
+
+    if (!primaryAccount) {
+      setError("No eligible account is available for a statement.");
+      return;
+    }
+    if (from && to && from > to) {
+      setError("The start date must be on or before the end date.");
+      return;
+    }
+
+    setEmailing(true);
+    try {
+      const res = await emailPortalStatement(primaryAccount.id, from, to, auth);
+      setSuccess(
+        `Statement PDF queued for ${res?.maskedEmail || "your registered email"} (${res?.transactionCount ?? 0} transactions). Check your inbox (or Mailpit at localhost:8025 in local mode).`
+      );
+    } catch (err) {
+      setError(err.message || "Failed to email statement");
+    } finally {
+      setEmailing(false);
     }
   }
 
@@ -120,10 +147,19 @@ export function PortalStatements() {
               <button
                 className="primary-button customer-transfer-submit"
                 type="submit"
-                disabled={loading}
+                disabled={loading || emailing}
               >
                 {loading ? "Generating…" : "Generate statement"}
                 <FileText size={15} />
+              </button>
+              <button
+                className="secondary-button customer-transfer-submit"
+                type="button"
+                onClick={handleEmailStatement}
+                disabled={loading || emailing}
+              >
+                {emailing ? "Sending PDF…" : "Email me this statement"}
+                <Mail size={15} />
               </button>
             </form>
 

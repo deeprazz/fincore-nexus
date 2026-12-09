@@ -152,7 +152,7 @@ public class AccountService {
                 newBalance,
                 referenceId
         ));
-        publishTransactionCompleted(transaction);
+        publishTransactionCompleted(transaction, account);
         audit("WITHDRAWAL_COMPLETED", "ACCOUNT", account.getId(),
                 "amount=" + amount + "; balanceAfter=" + newBalance);
 
@@ -207,7 +207,7 @@ public class AccountService {
                 newBalance,
                 referenceId
         ));
-        publishTransactionCompleted(transaction);
+        publishTransactionCompleted(transaction, account);
         audit("DEPOSIT_COMPLETED", "ACCOUNT", account.getId(),
                 "amount=" + amount + "; balanceAfter=" + newBalance);
 
@@ -320,17 +320,23 @@ public class AccountService {
                         toBalanceAfter,
                         referenceId
                 ));
-        publishTransactionCompleted(outgoingTransaction);
-        publishTransactionCompleted(incomingTransaction);
+        publishTransactionCompleted(outgoingTransaction, fromAccount);
+        publishTransactionCompleted(incomingTransaction, toAccount);
         audit("TRANSFER_COMPLETED", "TRANSFER", referenceId,
                 "fromAccountId=" + fromId + "; toAccountId=" + toId
                         + "; amount=" + amount);
     }
 
-    private void publishTransactionCompleted(BankingTransaction transaction) {
+    private void publishTransactionCompleted(BankingTransaction transaction, Account account) {
+        var customer = account != null ? account.getCustomer() : null;
         TransactionCompletedEvent event = new TransactionCompletedEvent(
+                UUID.randomUUID(),
                 transaction.getId(),
                 transaction.getAccountId(),
+                account != null ? TransactionCompletedEvent.maskAccountNumber(account.getAccountNumber()) : null,
+                customer != null ? customer.getId() : null,
+                customer != null ? customer.getName() : null,
+                customer != null ? customer.getEmail() : null,
                 transaction.getTransactionType(),
                 transaction.getAmount(),
                 transaction.getBalanceAfter(),

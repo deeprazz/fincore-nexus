@@ -114,3 +114,17 @@ export async function exportPortalStatementCsv(accountId, from, to, auth) {
   );
   return res.data;
 }
+
+export function emailPortalStatement(accountId, from, to, auth) {
+  const params = new URLSearchParams();
+  if (from) params.set("from", from);
+  if (to) params.set("to", to);
+  if (accountId) params.set("accountId", accountId);
+  const q = params.toString();
+
+  const path = accountId
+    ? `/customer-portal/accounts/${encodeURIComponent(accountId)}/statement/email${q ? `?${q}` : ""}`
+    : `/customer-portal/statement/email${q ? `?${q}` : ""}`;
+
+  return apiRequest(path, { method: "POST" }, auth);
+}

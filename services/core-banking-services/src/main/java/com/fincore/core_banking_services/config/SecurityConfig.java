@@ -43,7 +43,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll()
-                        .requestMatchers("/api/auth/me").authenticated()
+                        .requestMatchers("/api/auth/me", "/api/auth/login").authenticated()
                         .requestMatchers("/actuator/**").permitAll()
                         .requestMatchers("/api/customer-portal/**").hasRole("CUSTOMER")
                         // Approvals: Pending approval management, KYC verify, account unfreeze, account close strictly require MANAGER or ADMIN
@@ -51,7 +51,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/customers/*/kyc").hasAnyRole("MANAGER", "ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/accounts/*/unfreeze").hasAnyRole("MANAGER", "ADMIN")
                         .requestMatchers(HttpMethod.POST, "/api/accounts/*/close").hasAnyRole("MANAGER", "ADMIN")
-                        // Admin-only verification
+                        // Admin-only verification & batch triggers
+                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/audit/verify").hasRole("ADMIN")
                         // Audit view: MANAGER and ADMIN only (Teller cannot view audit)
                         .requestMatchers("/api/audit/**").hasAnyRole("MANAGER", "ADMIN")

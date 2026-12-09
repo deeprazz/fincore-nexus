@@ -46,6 +46,9 @@ management:
       show-details: always
 
 fincore:
+  statements:
+    month-end-cron: ${STATEMENT_MONTH_END_CRON:0 55 23 28-31 * *}
+    timezone: ${STATEMENT_TIMEZONE:Asia/Kolkata}
   security:
     teller-password: ${FINCORE_TELLER_PASSWORD:Teller@123}
     manager-password: ${FINCORE_MANAGER_PASSWORD:Manager@123}

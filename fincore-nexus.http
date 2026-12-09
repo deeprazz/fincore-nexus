@@ -378,3 +378,23 @@ Accept: application/json
 PUT {{baseUrl}}/notifications/1/read
 Authorization: {{authCustomer}}
 Accept: application/json
+
+### 7.3 Get Staff Email Delivery Audit Logs (`email_log`)
+GET {{baseUrl}}/notifications/email-logs
+Authorization: {{authManager}}
+Accept: application/json
+
+### 7.4 Trigger Month-End PDF Statement Emails Immediately (ADMIN Only Demo Endpoint)
+POST {{baseUrl}}/admin/statements/month-end
+Authorization: {{authAdmin}}
+Accept: application/json
+
+### 7.5 Customer Self-Service: Email Selected Date-Range Statement PDF to Registered Email
+POST {{baseUrl}}/customer-portal/statement/email?from=2026-12-01&to=2026-12-31
+Authorization: {{authCustomer}}
+Accept: application/json
+
+### 7.6 Trigger Customer Login Alert Event (Fired automatically when CUSTOMER signs in via /api/auth/me or /api/auth/login)
+POST {{baseUrl}}/auth/login
+Authorization: {{authCustomer}}
+Accept: application/json

@@ -8,6 +8,9 @@ import com.fincore.core_banking_services.account.TransferRequest;
 import com.fincore.core_banking_services.transaction.BankingTransaction;
 import com.fincore.core_banking_services.transaction.BankingTransactionRepository;
 import com.fincore.core_banking_services.transaction.AccountStatementResponse;
+import com.fincore.core_banking_services.transaction.StatementEmailService;
+import com.fincore.core_banking_services.transaction.StatementService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.Instant;
@@ -35,6 +38,8 @@ public class CustomerPortalController {
     private final AccountService accountService;
     private final BankingTransactionRepository transactions;
     private final PasswordEncoder passwordEncoder;
+    private final StatementService statementService;
+    private final StatementEmailService statementEmailService;
 
     public CustomerPortalController(
             CustomerRepository customers,
@@ -42,11 +47,26 @@ public class CustomerPortalController {
             AccountService accountService,
             BankingTransactionRepository transactions,
             PasswordEncoder passwordEncoder) {
+        this(customers, accounts, accountService, transactions, passwordEncoder,
+                new StatementService(transactions), null);
+    }
+
+    @Autowired
+    public CustomerPortalController(
+            CustomerRepository customers,
+            AccountRepository accounts,
+            AccountService accountService,
+            BankingTransactionRepository transactions,
+            PasswordEncoder passwordEncoder,
+            StatementService statementService,
+            StatementEmailService statementEmailService) {
         this.customers = customers;
         this.accounts = accounts;
         this.accountService = accountService;
         this.transactions = transactions;
         this.passwordEncoder = passwordEncoder;
+        this.statementService = statementService != null ? statementService : new StatementService(transactions);
+        this.statementEmailService = statementEmailService;
     }
 
     @GetMapping("/me")
@@ -158,40 +178,47 @@ public class CustomerPortalController {
         if (from != null && to != null && from.isAfter(to)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Start date must be on or before end date");
         }
+        return statementService.computeStatement(account, from, to);
+    }
 
-        Instant start = from == null ? null : from.atStartOfDay().toInstant(ZoneOffset.UTC);
-        Instant end = to == null ? null : to.plusDays(1).atStartOfDay().toInstant(ZoneOffset.UTC);
-        List<BankingTransaction> all = transactions.findByAccountIdOrderByCreatedAtDesc(accountId);
-        List<BankingTransaction> filtered = all.stream()
-                .filter(tx -> start == null || !tx.getCreatedAt().isBefore(start))
-                .filter(tx -> end == null || tx.getCreatedAt().isBefore(end))
-                .toList();
+    @PostMapping("/statement/email")
+    @Transactional
+    public ResponseEntity<StatementEmailService.StatementEmailDispatchResult> emailStatementForCustomer(
+            @RequestParam(required = false) UUID accountId,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+            Authentication authentication) {
+        Customer customer = requireVerifiedCustomer(authentication);
+        return dispatchCustomerStatementEmail(customer, accountId, from, to);
+    }
 
-        BigDecimal deposits = BigDecimal.ZERO;
-        BigDecimal withdrawals = BigDecimal.ZERO;
-        for (BankingTransaction tx : filtered) {
-            String type = tx.getTransactionType();
-            if ("DEPOSIT".equals(type) || "TRANSFER_IN".equals(type)) deposits = deposits.add(tx.getAmount());
-            else if ("WITHDRAWAL".equals(type) || "TRANSFER_OUT".equals(type)) withdrawals = withdrawals.add(tx.getAmount());
+    @PostMapping("/accounts/{accountId}/statement/email")
+    @Transactional
+    public ResponseEntity<StatementEmailService.StatementEmailDispatchResult> emailStatementForAccount(
+            @PathVariable UUID accountId,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
+            Authentication authentication) {
+        Customer customer = requireVerifiedCustomer(authentication);
+        return dispatchCustomerStatementEmail(customer, accountId, from, to);
+    }
+
+    private ResponseEntity<StatementEmailService.StatementEmailDispatchResult> dispatchCustomerStatementEmail(
+            Customer customer, UUID accountId, LocalDate from, LocalDate to) {
+        if (from != null && to != null && from.isAfter(to)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Start date must be on or before end date");
         }
-
-        BankingTransaction previous = all.stream()
-                .filter(tx -> start != null && tx.getCreatedAt().isBefore(start))
-                .max(Comparator.comparing(BankingTransaction::getCreatedAt)).orElse(null);
-        BigDecimal opening;
-        if (previous != null) {
-            opening = previous.getBalanceAfter();
-        } else if (!all.isEmpty()) {
-            BankingTransaction earliest = all.get(all.size() - 1);
-            opening = earliest.getBalanceAfter();
-            String type = earliest.getTransactionType();
-            if ("DEPOSIT".equals(type) || "TRANSFER_IN".equals(type)) opening = opening.subtract(earliest.getAmount());
-            else if ("WITHDRAWAL".equals(type) || "TRANSFER_OUT".equals(type)) opening = opening.add(earliest.getAmount());
-        } else {
-            opening = account.getBalance();
+        if (statementEmailService == null) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Statement email service unavailable");
         }
-        BigDecimal closing = filtered.isEmpty() ? opening : filtered.get(0).getBalanceAfter();
-        return new AccountStatementResponse(opening, deposits, withdrawals, closing, filtered.size(), filtered);
+        try {
+            var result = statementEmailService.queueCustomerStatementEmail(customer, accountId, from, to);
+            return ResponseEntity.accepted().body(result);
+        } catch (SecurityException ex) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, ex.getMessage());
+        } catch (IllegalArgumentException ex) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, ex.getMessage());
+        }
     }
 
     @GetMapping(value = "/accounts/{accountId}/statement/export", produces = "text/csv")

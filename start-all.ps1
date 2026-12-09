@@ -25,6 +25,33 @@ if (Test-Path $JavaHome) {
     $env:PATH = "$JavaHome\bin;" + $env:PATH
 }
 
+# Load optional .env variables (keeps credentials local and out of Git)
+$envFile = Join-Path $RootDir ".env"
+if (Test-Path $envFile) {
+    Get-Content $envFile | ForEach-Object {
+        $line = $_.Trim()
+        if ($line -and -not $line.StartsWith("#") -and $line -match "^([A-Za-z_][A-Za-z0-9_]*)=(.*)$") {
+            $k = $matches[1].Trim()
+            $v = $matches[2].Trim()
+            if (-not [Environment]::GetEnvironmentVariable($k, "Process")) {
+                [Environment]::SetEnvironmentVariable($k, $v, "Process")
+            }
+        }
+    }
+}
+
+# If Gmail SMTP credentials are not configured, fall back automatically to local Mailpit (port 1025 / UI 8025)
+if (-not $env:MAIL_USERNAME -or -not $env:MAIL_PASSWORD) {
+    if (-not $env:MAIL_HOST -or $env:MAIL_HOST -eq "smtp.gmail.com") {
+        $env:MAIL_HOST = "localhost"
+        $env:MAIL_PORT = "1025"
+        $env:MAIL_SMTP_AUTH = "false"
+        $env:MAIL_STARTTLS = "false"
+        $env:MAIL_STARTTLS_REQUIRED = "false"
+        if (-not $env:MAIL_FROM) { $env:MAIL_FROM = "no-reply@fincore-nexus.local" }
+    }
+}
+
 Write-Host "==================================================================" -ForegroundColor Cyan
 Write-Host "          FinCore Nexus - Starting All Microservices              " -ForegroundColor Cyan
 Write-Host "==================================================================" -ForegroundColor Cyan
@@ -45,7 +72,7 @@ try {
 
 if ($dockerRunning) {
     $runningNames = @(docker ps --format "{{.Names}}" 2>&1 | ForEach-Object { "$_".Trim() })
-    $requiredContainers = @("fincore-postgres", "fincore-redis", "fincore-kafka")
+    $requiredContainers = @("fincore-postgres", "fincore-redis", "fincore-kafka", "fincore-mailpit")
     
     $needsStart = $false
     foreach ($name in $requiredContainers) {
@@ -56,14 +83,14 @@ if ($dockerRunning) {
     }
 
     if (-not $needsStart) {
-        Write-Host "  -> [OK] Postgres, Redis, and Kafka containers are already running and healthy." -ForegroundColor Green
+        Write-Host "  -> [OK] Postgres, Redis, Kafka, and Mailpit containers are already running and healthy." -ForegroundColor Green
     } else {
         Write-Host "  -> Launching backing services via Docker Compose..." -ForegroundColor Cyan
-        $composeOutput = docker compose up -d --remove-orphans postgres db-init redis kafka 2>&1
+        $composeOutput = docker compose up -d --remove-orphans postgres db-init redis kafka mailpit 2>&1
         if ($LASTEXITCODE -ne 0) {
             Write-Host "  -> Conflict detected ($composeOutput). Recreating stale containers..." -ForegroundColor Yellow
-            docker rm -f fincore-postgres fincore-db-init fincore-redis fincore-kafka 2>&1 | Out-Null
-            docker compose up -d postgres db-init redis kafka
+            docker rm -f fincore-postgres fincore-db-init fincore-redis fincore-kafka fincore-mailpit 2>&1 | Out-Null
+            docker compose up -d postgres db-init redis kafka mailpit
         }
     }
 
@@ -196,4 +223,5 @@ Write-Host "  - Loan Management:      http://localhost:8082" -ForegroundColor Wh
 Write-Host "  - Payment Service:      http://localhost:8083" -ForegroundColor White
 Write-Host "  - KYC Service:          http://localhost:8084" -ForegroundColor White
 Write-Host "  - Notification Service: http://localhost:8085" -ForegroundColor White
+Write-Host "  - Mailpit Web Inbox:    http://localhost:8025 (SMTP: $($env:MAIL_HOST):$($env:MAIL_PORT))" -ForegroundColor White
 Write-Host "`nTo stop all services at any time, run: .\stop-all.ps1" -ForegroundColor Yellow

@@ -129,6 +129,22 @@ public class KafkaConfig {
     }
 
     @Bean
+    public NewTopic customerLoggedInTopic() {
+        return TopicBuilder.name("customer.logged_in")
+                .partitions(3)
+                .replicas(1)
+                .build();
+    }
+
+    @Bean
+    public NewTopic statementEmailRequestedTopic() {
+        return TopicBuilder.name("statement.email.requested")
+                .partitions(3)
+                .replicas(1)
+                .build();
+    }
+
+    @Bean
     public ObjectMapper objectMapper() {
         ObjectMapper mapper = new ObjectMapper();
         mapper.findAndRegisterModules();

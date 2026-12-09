@@ -13,6 +13,7 @@ import {
   Send,
   UserCheck,
   ShieldAlert,
+  Mail,
 } from "lucide-react";
 
 export function Sidebar({ sidebarOpen, setSidebarOpen, role = "TELLER" }) {
@@ -72,6 +73,7 @@ export function Sidebar({ sidebarOpen, setSidebarOpen, role = "TELLER" }) {
     { label: "Operations", to: "/operations", icon: Activity },
     { label: "Approvals", to: "/approvals", icon: ShieldAlert, badge: "Manager" },
     { label: "Statements", to: "/statements", icon: FileText },
+    { label: "Email Logs", to: "/email-logs", icon: Mail },
     { label: "KYC", to: "/kyc", icon: UserCheck },
     { label: "Compliance", to: "/compliance", icon: ShieldCheck },
     { label: "Audit Trail", to: "/audit", icon: ShieldCheck, badge: "Manager" },

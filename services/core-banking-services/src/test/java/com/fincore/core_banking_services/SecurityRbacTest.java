@@ -137,4 +137,19 @@ class SecurityRbacTest {
         mockMvc.perform(get("/api/accounts"))
                 .andExpect(status().isUnauthorized());
     }
+
+    @Test
+    void monthEndStatementTriggerStrictlyRequiresAdminRole() throws Exception {
+        mockMvc.perform(post("/api/admin/statements/month-end")
+                .header(HttpHeaders.AUTHORIZATION, basicAuth("teller", "Teller@123")))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(post("/api/admin/statements/month-end")
+                .header(HttpHeaders.AUTHORIZATION, basicAuth("manager", "Manager@123")))
+                .andExpect(status().isForbidden());
+
+        mockMvc.perform(post("/api/admin/statements/month-end")
+                .header(HttpHeaders.AUTHORIZATION, basicAuth("admin", "Admin@123")))
+                .andExpect(status().isAccepted());
+    }
 }
