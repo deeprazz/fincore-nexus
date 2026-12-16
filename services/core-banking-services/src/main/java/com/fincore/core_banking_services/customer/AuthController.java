@@ -29,9 +29,18 @@ public class AuthController {
     private final CustomerRepository customerRepository;
     private final OutboxEventRepository outboxEventRepository;
     private final ObjectMapper objectMapper;
+    private final LoginOtpService loginOtpService;
 
     public AuthController(CustomerService customers) {
-        this(customers, null, null, null);
+        this(customers, null, null, null, null);
+    }
+
+    public AuthController(
+            CustomerService customers,
+            CustomerRepository customerRepository,
+            OutboxEventRepository outboxEventRepository,
+            ObjectMapper objectMapper) {
+        this(customers, customerRepository, outboxEventRepository, objectMapper, null);
     }
 
     @Autowired
@@ -39,11 +48,13 @@ public class AuthController {
             CustomerService customers,
             CustomerRepository customerRepository,
             OutboxEventRepository outboxEventRepository,
-            ObjectMapper objectMapper) {
+            ObjectMapper objectMapper,
+            LoginOtpService loginOtpService) {
         this.customers = customers;
         this.customerRepository = customerRepository;
         this.outboxEventRepository = outboxEventRepository;
         this.objectMapper = objectMapper;
+        this.loginOtpService = loginOtpService;
     }
 
     @PostMapping("/register")
@@ -75,10 +86,54 @@ public class AuthController {
         return handleAuthenticatedProfile(authentication, notify, request);
     }
 
-    private AuthMeResponse handleAuthenticatedProfile(
+    @PostMapping("/otp/request")
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    public LoginOtpService.OtpChallengeResult requestLoginOtp(
             Authentication authentication,
-            boolean notify,
             HttpServletRequest request) {
+        AuthMeResponse me = resolveAuthorities(authentication);
+        if (!"CUSTOMER".equals(me.role())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Email OTP login is enabled only for Customer Banking accounts");
+        }
+        if (loginOtpService == null || customerRepository == null) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "OTP service unavailable");
+        }
+        Customer customer = resolveCustomer(authentication.getName());
+        return loginOtpService.requestLoginOtp(
+                customer,
+                extractClientIp(request),
+                request != null ? request.getHeader("User-Agent") : "API Client"
+        );
+    }
+
+    @PostMapping("/otp/verify")
+    public AuthMeResponse verifyLoginOtp(
+            Authentication authentication,
+            @RequestBody OtpVerifyRequest body,
+            HttpServletRequest request) {
+        AuthMeResponse me = resolveAuthorities(authentication);
+        if (!"CUSTOMER".equals(me.role())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Email OTP login is enabled only for Customer Banking accounts");
+        }
+        if (loginOtpService == null || customerRepository == null) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "OTP service unavailable");
+        }
+        if (body == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "OTP verification payload is required");
+        }
+        Customer customer = resolveCustomer(authentication.getName());
+        loginOtpService.verifyLoginOtp(customer, body.challengeId(), body.otp());
+        emitCustomerLoginOutboxEvent(authentication.getName(), request);
+        return me;
+    }
+
+    private Customer resolveCustomer(String principal) {
+        return customerRepository.findByEmailIgnoreCase(principal)
+                .or(() -> customerRepository.findByNameIgnoreCase(principal))
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Customer account not found"));
+    }
+
+    private AuthMeResponse resolveAuthorities(Authentication authentication) {
         if (authentication == null || !authentication.isAuthenticated()) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Not authenticated");
         }
@@ -95,12 +150,21 @@ public class AuthController {
             primaryRole = "TELLER";
         }
 
-        if (notify && "CUSTOMER".equals(primaryRole)) {
-            emitCustomerLoginOutboxEvent(authentication.getName(), request);
-        }
-
         return new AuthMeResponse(authentication.getName(), primaryRole, roles);
     }
+
+    private AuthMeResponse handleAuthenticatedProfile(
+            Authentication authentication,
+            boolean notify,
+            HttpServletRequest request) {
+        AuthMeResponse response = resolveAuthorities(authentication);
+        if (notify && "CUSTOMER".equals(response.role())) {
+            emitCustomerLoginOutboxEvent(authentication.getName(), request);
+        }
+        return response;
+    }
+
+    public record OtpVerifyRequest(UUID challengeId, String otp) {}
 
     private void emitCustomerLoginOutboxEvent(String principal, HttpServletRequest request) {
         if (customerRepository == null || outboxEventRepository == null || objectMapper == null || principal == null) {

@@ -43,11 +43,49 @@ export function LoginPage() {
     }
   };
 
+  const { requestLoginOtp, verifyLoginOtp } = useAuth();
+  const [otpChallenge, setOtpChallenge] = useState(null);
+  const [otpCode, setOtpCode] = useState("");
+
+  const showOtpStep = activeTab === "customer" && Boolean(otpChallenge);
+
+  async function handleResendOtp() {
+    setError("");
+    setLoading(true);
+    try {
+      const challenge = await requestLoginOtp(username, password);
+      setOtpChallenge(challenge);
+      setOtpCode("");
+    } catch (err) {
+      setError(err.message || "Unable to resend OTP. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function handleCancelOtp() {
+    setOtpChallenge(null);
+    setOtpCode("");
+    setError("");
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
     setLoading(true);
     try {
+      if (activeTab === "customer") {
+        if (!otpChallenge) {
+          const challenge = await requestLoginOtp(username, password);
+          setOtpChallenge(challenge);
+          setOtpCode("");
+          return;
+        }
+        await verifyLoginOtp(username, password, otpChallenge.challengeId, otpCode);
+        navigate("/portal");
+        return;
+      }
+
       const res = await login(username, password);
       if (res.role === "CUSTOMER") {
         navigate("/portal");
@@ -160,8 +198,88 @@ export function LoginPage() {
           </div>
         )}
 
-        <button className="primary-button login-submit" type="submit" disabled={loading}>
-          {loading ? "Authenticating..." : activeTab === "staff" ? "Sign in to Staff Workspace" : "Sign in to Customer Portal"}
+        {showOtpStep && (
+          <div
+            style={{
+              padding: "14px",
+              borderRadius: "10px",
+              border: "1px solid #93c5fd",
+              background: "rgba(37, 99, 235, 0.08)",
+              marginBottom: "12px",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px", marginBottom: "6px" }}>
+              <strong style={{ fontSize: "0.9rem" }}>Two-Step Verification (Mailpit OTP)</strong>
+              <a
+                href="http://localhost:8025"
+                target="_blank"
+                rel="noreferrer"
+                style={{ fontSize: "0.8rem", fontWeight: 600, color: "#2563eb", textDecoration: "none" }}
+              >
+                Open Mailpit Inbox
+              </a>
+            </div>
+            <p style={{ margin: "0 0 10px", fontSize: "0.82rem", color: "#64748b" }}>
+              Enter the 6-digit OTP sent to <strong>{otpChallenge.maskedEmail}</strong>. Valid for {Math.max(1, Math.round((otpChallenge.expiresInSeconds || 300) / 60))} min.
+            </p>
+            <label htmlFor="login-otp-input" style={{ display: "block", fontSize: "0.82rem", fontWeight: 600, marginBottom: "4px" }}>
+              6-Digit Verification Code
+            </label>
+            <input
+              id="login-otp-input"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              maxLength={6}
+              required
+              autoFocus
+              value={otpCode}
+              onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+              placeholder="e.g. 482915"
+              style={{
+                width: "100%",
+                letterSpacing: "0.35em",
+                fontWeight: 700,
+                fontSize: "1.1rem",
+                textAlign: "center",
+                marginBottom: "10px",
+              }}
+            />
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px" }}>
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={handleResendOtp}
+                disabled={loading}
+                style={{ padding: "6px 10px", fontSize: "0.8rem" }}
+              >
+                Resend OTP
+              </button>
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={handleCancelOtp}
+                disabled={loading}
+                style={{ padding: "6px 10px", fontSize: "0.8rem" }}
+              >
+                Change account
+              </button>
+            </div>
+          </div>
+        )}
+
+        <button className="primary-button login-submit" type="submit" disabled={loading || (showOtpStep && otpCode.length !== 6)}>
+          {loading
+            ? showOtpStep
+              ? "Verifying OTP..."
+              : activeTab === "customer"
+                ? "Sending OTP..."
+                : "Authenticating..."
+            : activeTab === "staff"
+              ? "Sign in to Staff Workspace"
+              : showOtpStep
+                ? "Verify OTP & Sign in"
+                : "Send Login OTP"}
         </button>
 
         <div className="login-quick-demo">

@@ -43,7 +43,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/auth/register").permitAll()
-                        .requestMatchers("/api/auth/me", "/api/auth/login").authenticated()
+                        .requestMatchers("/api/auth/me", "/api/auth/login", "/api/auth/otp/**").authenticated()
                         .requestMatchers("/actuator/**").permitAll()
                         .requestMatchers("/api/customer-portal/**").hasRole("CUSTOMER")
                         // Approvals: Pending approval management, KYC verify, account unfreeze, account close strictly require MANAGER or ADMIN

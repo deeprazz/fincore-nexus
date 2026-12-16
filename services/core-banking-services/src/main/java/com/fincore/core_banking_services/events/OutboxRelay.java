@@ -19,6 +19,7 @@ public class OutboxRelay {
     private static final Logger log = LoggerFactory.getLogger(OutboxRelay.class);
     private static final String TOPIC_TRANSACTION_COMPLETED = "transaction.completed";
     private static final String TOPIC_CUSTOMER_LOGGED_IN = "customer.logged_in";
+    private static final String TOPIC_CUSTOMER_LOGIN_OTP = "customer.login_otp.requested";
     private static final String TOPIC_STATEMENT_EMAIL = "statement.email.requested";
 
     private final OutboxEventRepository outboxEventRepository;
@@ -62,6 +63,10 @@ public class OutboxRelay {
                     CustomerLoggedInEvent payload = objectMapper.readValue(
                             event.getPayload(), CustomerLoggedInEvent.class);
                     genericKafkaTemplate.send(TOPIC_CUSTOMER_LOGGED_IN, event.getAggregateId(), payload).get(5, TimeUnit.SECONDS);
+                } else if (TOPIC_CUSTOMER_LOGIN_OTP.equals(topic) && genericKafkaTemplate != null) {
+                    LoginOtpRequestedEvent payload = objectMapper.readValue(
+                            event.getPayload(), LoginOtpRequestedEvent.class);
+                    genericKafkaTemplate.send(TOPIC_CUSTOMER_LOGIN_OTP, event.getAggregateId(), payload).get(5, TimeUnit.SECONDS);
                 } else if (TOPIC_STATEMENT_EMAIL.equals(topic) && genericKafkaTemplate != null) {
                     StatementEmailRequestedEvent payload = objectMapper.readValue(
                             event.getPayload(), StatementEmailRequestedEvent.class);

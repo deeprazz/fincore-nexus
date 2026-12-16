@@ -309,15 +309,16 @@ Open your browser to [http://localhost:5173](http://localhost:5173).
 > - If running only the Core Banking Service standalone (port 8081): `VITE_API_URL=http://localhost:8081/api` (A committed template is available in `frontend/.env.example`).
 
 #### Email Notifications & Mailpit Local SMTP
-`notification-service` sends asynchronous HTML emails via `JavaMailSender` (and attaches OpenPDF account statement PDFs) whenever Kafka events arrive on `customer.logged_in`, `transaction.completed`, and `statement.email.requested`:
+`notification-service` sends asynchronous HTML emails via `JavaMailSender` (and attaches OpenPDF account statement PDFs) whenever Kafka events arrive on `customer.login_otp.requested`, `customer.logged_in`, `transaction.completed`, and `statement.email.requested`:
 
-- **Environment Variables** (defaults to Gmail SMTP on `587`, configured in `.env` — never commit credentials):
-  - `MAIL_HOST` (default `smtp.gmail.com`; use `localhost` or `mailpit` for local Mailpit)
-  - `MAIL_PORT` (default `587`; use `1025` for local Mailpit)
-  - `MAIL_USERNAME`, `MAIL_PASSWORD` (Gmail App Password for real delivery)
+- **Customer Login OTP via Mailpit**: When signing in on the **Customer Banking** tab, credentials are validated via `POST /api/auth/otp/request` (`202 Accepted`), which stores a single-use SHA-256 hashed 6-digit OTP (5-minute TTL) in `login_otp` and emits `customer.login_otp.requested`. Check Mailpit at [http://localhost:8025](http://localhost:8025) for the 6-digit code and complete sign-in via `POST /api/auth/otp/verify`.
+- **Environment Variables** (defaults to local Mailpit in `notification-service/application.properties` and Docker Compose):
+  - `MAIL_HOST` (`localhost` locally or `mailpit` in Docker; `smtp.gmail.com` for Gmail SMTP)
+  - `MAIL_PORT` (`1025` for Mailpit; `587` for Gmail SMTP)
+  - `MAIL_USERNAME`, `MAIL_PASSWORD` (optional Gmail App Password when overriding to real SMTP)
   - `MAIL_FROM` (default `no-reply@fincore-nexus.local`)
-- **Local Mailpit Web UI**: Start `docker compose up -d mailpit` and open [http://localhost:8025](http://localhost:8025) to inspect rendered HTML emails and attached statement PDFs locally.
-- **Email Types & Auditing**: Every delivery attempt (`SENT`, `FAILED`, `SKIPPED`) is recorded in `email_log` (`GET /api/notifications/email-logs`) with masked PII and displayed in the staff **Email Logs** workspace page (`/email-logs`). Month-end PDF statements run automatically on the last day of each month via `MonthEndStatementScheduler` and can be triggered immediately by an `ADMIN` via `POST /api/admin/statements/month-end`. Customers can also trigger on-demand statement emails via **Email me this statement** on `/portal/statements` (`POST /api/customer-portal/statement/email`).
+- **Local Mailpit Web UI**: Start `docker compose up -d mailpit` and open [http://localhost:8025](http://localhost:8025) to inspect Login OTP codes, security alerts, transaction alerts, and attached statement PDFs locally.
+- **Email Types & Auditing**: Every delivery attempt (`SENT`, `FAILED`, `SKIPPED`) is recorded in `email_log` (`GET /api/notifications/email-logs`) with masked PII (never storing plaintext OTP digits) and displayed in the staff **Email Logs** workspace page (`/email-logs`). Month-end PDF statements run automatically on the last day of each month via `MonthEndStatementScheduler` and can be triggered immediately by an `ADMIN` via `POST /api/admin/statements/month-end`. Customers can also trigger on-demand statement emails via **Email me this statement** on `/portal/statements` (`POST /api/customer-portal/statement/email`).
 
 ---
 

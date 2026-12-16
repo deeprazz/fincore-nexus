@@ -32,6 +32,7 @@ public class KeycloakSecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/actuator/**").permitAll()
+                        .requestMatchers("/api/auth/me", "/api/auth/login", "/api/auth/otp/**").authenticated()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .requestMatchers("/api/compliance/**").hasRole("ADMIN")
                         .requestMatchers("/api/audit/**").hasAnyRole("MANAGER", "ADMIN")

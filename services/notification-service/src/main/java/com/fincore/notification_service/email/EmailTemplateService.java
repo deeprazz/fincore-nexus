@@ -58,6 +58,54 @@ public class EmailTemplateService {
         return new RenderedEmail(subject, wrapLayout("Sign-In Security Alert", "#1d4ed8", body));
     }
 
+    public RenderedEmail renderLoginOtp(
+            String customerName,
+            String otpCode,
+            int expiresInSeconds,
+            String maskedIp,
+            String userAgent
+    ) {
+        String name = safeName(customerName);
+        String subject = "FinCore Nexus Verification Code (Login OTP)";
+        int ttlMinutes = Math.max(1, (expiresInSeconds + 59) / 60);
+        String ip = maskedIp != null && !maskedIp.isBlank() ? maskedIp : "unknown";
+        String agent = userAgent != null && !userAgent.isBlank() ? truncate(userAgent, 96) : "FinCore Web Client";
+        String code = otpCode != null ? otpCode.trim() : "000000";
+
+        String body = """
+                <p style="margin:0 0 14px;font-size:15px;color:#1e293b;">Dear <strong>%s</strong>,</p>
+                <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#475569;">
+                  Use the one-time verification code below to complete your sign-in to <strong>FinCore Nexus Digital Banking</strong>.
+                </p>
+                <div style="margin:18px 0;padding:18px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;text-align:center;">
+                  <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#1d4ed8;margin-bottom:6px;">
+                    One-Time Verification Code
+                  </div>
+                  <div style="font-family:Consolas,Monaco,'Courier New',monospace;font-size:32px;font-weight:800;letter-spacing:0.28em;color:#0f172a;">
+                    %s
+                  </div>
+                  <div style="margin-top:8px;font-size:12px;color:#475569;">
+                    Valid for %d minute%s · Single-use only
+                  </div>
+                </div>
+                %s
+                <p style="margin:18px 0 0;font-size:13px;line-height:1.6;color:#64748b;">
+                  Never share this OTP with anyone. FinCore staff will never ask for your verification code.
+                </p>
+                """.formatted(
+                esc(name),
+                esc(code),
+                ttlMinutes,
+                ttlMinutes == 1 ? "" : "s",
+                keyValueTable(new String[][]{
+                        {"Origin IP (Masked)", ip},
+                        {"Device / Client", agent}
+                })
+        );
+
+        return new RenderedEmail(subject, wrapLayout("Login Verification Code", "#1d4ed8", body));
+    }
+
     public RenderedEmail renderTransactionAlert(
             String customerName,
             String transactionType,

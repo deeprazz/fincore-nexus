@@ -398,3 +398,19 @@ Accept: application/json
 POST {{baseUrl}}/auth/login
 Authorization: {{authCustomer}}
 Accept: application/json
+
+### 7.7 Request 6-Digit Customer Login OTP (Delivers HTML OTP email to Mailpit via customer.login_otp.requested)
+POST {{baseUrl}}/auth/otp/request
+Authorization: {{authCustomer}}
+Accept: application/json
+
+### 7.8 Verify Customer Login OTP (Replace challengeId and 6-digit otp from Mailpit http://localhost:8025)
+POST {{baseUrl}}/auth/otp/verify
+Authorization: {{authCustomer}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "challengeId": "00000000-0000-0000-0000-000000000000",
+  "otp": "123456"
+}

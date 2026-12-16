@@ -146,6 +146,49 @@ public class NotificationEventListener {
         });
     }
 
+    @KafkaListener(topics = "customer.login_otp.requested", groupId = "notification-service")
+    public void onCustomerLoginOtpRequested(String payload) {
+        handleEvent("customer.login_otp.requested", payload, "eventId", (node, customerId, idKey) -> {
+            String email = textOrNull(node, "email");
+            String customerName = node.path("customerName").asText("Customer");
+            String otpCode = textOrNull(node, "otpCode");
+            if (otpCode == null || otpCode.isBlank()) {
+                log.warn("Skipping login OTP email without code for challenge {}", textOrNull(node, "challengeId"));
+                return;
+            }
+            int expiresInSeconds = node.path("expiresInSeconds").asInt(300);
+            String challengeId = node.path("challengeId").asText("OTP");
+            String maskedIp = SensitiveMaskingUtil.maskIpAddress(node.path("ipAddress").asText("unknown"));
+            String userAgent = node.path("userAgent").asText("FinCore Web Portal");
+
+            var rendered = emailTemplateService.renderLoginOtp(customerName, otpCode, expiresInSeconds, maskedIp, userAgent);
+            String maskedRecipient = SensitiveMaskingUtil.maskEmail(email);
+
+            notificationService.sendNotification(
+                    customerId,
+                    NotificationChannel.EMAIL,
+                    maskedRecipient,
+                    rendered.subject(),
+                    "One-time login verification code dispatched for challenge " + SensitiveMaskingUtil.maskReference(challengeId),
+                    "CUSTOMER_LOGIN_OTP"
+            );
+
+            dispatchEmail(new EmailDispatchService.EmailDispatchRequest(
+                    customerId,
+                    email,
+                    "LOGIN_OTP",
+                    rendered.subject(),
+                    rendered.htmlBody(),
+                    null,
+                    SensitiveMaskingUtil.maskReference(challengeId),
+                    null,
+                    null,
+                    null,
+                    idKey
+            ));
+        });
+    }
+
     @KafkaListener(topics = "transaction.completed", groupId = "notification-service")
     public void onTransactionCompleted(String payload) {
         handleEvent("transaction.completed", payload, "transactionId", (node, customerId, idKey) -> {

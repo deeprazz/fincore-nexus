@@ -7,6 +7,7 @@ import Card from "../../components/ui/Card";
 
 const TYPE_FILTERS = [
   { id: "ALL", label: "All Emails" },
+  { id: "LOGIN_OTP", label: "Login OTP" },
   { id: "LOGIN_ALERT", label: "Login Alerts" },
   { id: "TRANSACTION_ALERT", label: "Transaction Alerts" },
   { id: "MONTH_END_STATEMENT", label: "Month-End Statements" },

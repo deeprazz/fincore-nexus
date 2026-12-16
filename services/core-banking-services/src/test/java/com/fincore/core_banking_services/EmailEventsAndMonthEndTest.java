@@ -119,4 +119,80 @@ class EmailEventsAndMonthEndTest {
         assertEquals("statement.email.requested", cap.getValue().getEventType());
         assertFalse(cap.getValue().getPayload().contains("1000-0000-0001"));
     }
+
+    @Test
+    void testLoginOtpRequestAndVerifyLifecycle() throws Exception {
+        CustomerService customerService = mock(CustomerService.class);
+        CustomerRepository customerRepo = mock(CustomerRepository.class);
+        OutboxEventRepository outboxRepo = mock(OutboxEventRepository.class);
+        LoginOtpRepository otpRepo = mock(LoginOtpRepository.class);
+        ObjectMapper mapper = new ObjectMapper().findAndRegisterModules();
+
+        java.util.Map<UUID, LoginOtp> store = new java.util.HashMap<>();
+        when(otpRepo.save(any(LoginOtp.class))).thenAnswer(inv -> {
+            LoginOtp row = inv.getArgument(0);
+            store.put(row.getId(), row);
+            return row;
+        });
+        when(otpRepo.saveAll(any())).thenAnswer(inv -> inv.getArgument(0));
+        when(otpRepo.findById(any(UUID.class))).thenAnswer(inv -> Optional.ofNullable(store.get(inv.getArgument(0))));
+        when(otpRepo.findByCustomerIdAndUsedAtIsNull(any(UUID.class))).thenAnswer(inv -> {
+            UUID cid = inv.getArgument(0);
+            return store.values().stream()
+                    .filter(o -> o.getCustomerId().equals(cid) && o.getUsedAt() == null)
+                    .toList();
+        });
+
+        Customer cust = new Customer("Ankit", "ankit@gmail.com", "hash");
+        org.springframework.test.util.ReflectionTestUtils.setField(cust, "id", UUID.randomUUID());
+        when(customerRepo.findByEmailIgnoreCase("ankit@gmail.com")).thenReturn(Optional.of(cust));
+
+        LoginOtpService otpService = new LoginOtpService(otpRepo, outboxRepo, mapper);
+        AuthController controller = new AuthController(customerService, customerRepo, outboxRepo, mapper, otpService);
+
+        MockHttpServletRequest req = new MockHttpServletRequest();
+        req.setRemoteAddr("10.0.1.22");
+        req.addHeader("User-Agent", "Mozilla/5.0");
+
+        var customerAuth = new UsernamePasswordAuthenticationToken(
+                "ankit@gmail.com", "pass", List.of(new SimpleGrantedAuthority("ROLE_CUSTOMER")));
+
+        LoginOtpService.OtpChallengeResult challenge = controller.requestLoginOtp(customerAuth, req);
+        assertNotNull(challenge.challengeId());
+        assertEquals("an***@gmail.com", challenge.maskedEmail());
+        assertEquals(300, challenge.expiresInSeconds());
+
+        ArgumentCaptor<OutboxEvent> outboxCap = ArgumentCaptor.forClass(OutboxEvent.class);
+        verify(outboxRepo, times(1)).save(outboxCap.capture());
+        assertEquals("customer.login_otp.requested", outboxCap.getValue().getEventType());
+
+        var eventJson = mapper.readTree(outboxCap.getValue().getPayload());
+        String otpCode = eventJson.get("otpCode").asText();
+        assertTrue(otpCode.matches("\\d{6}"));
+
+        // Wrong OTP fails with 401 and increments attempt count
+        var wrongEx = assertThrows(
+                org.springframework.web.server.ResponseStatusException.class,
+                () -> controller.verifyLoginOtp(customerAuth, new AuthController.OtpVerifyRequest(challenge.challengeId(), "000000".equals(otpCode) ? "111111" : "000000"), req)
+        );
+        assertEquals(401, wrongEx.getStatusCode().value());
+
+        // Correct OTP succeeds and emits customer.logged_in
+        AuthMeResponse verified = controller.verifyLoginOtp(
+                customerAuth,
+                new AuthController.OtpVerifyRequest(challenge.challengeId(), otpCode),
+                req
+        );
+        assertEquals("CUSTOMER", verified.role());
+
+        verify(outboxRepo, times(2)).save(outboxCap.capture());
+        assertEquals("customer.logged_in", outboxCap.getValue().getEventType());
+
+        // Replaying same single-use OTP fails
+        var replayEx = assertThrows(
+                org.springframework.web.server.ResponseStatusException.class,
+                () -> controller.verifyLoginOtp(customerAuth, new AuthController.OtpVerifyRequest(challenge.challengeId(), otpCode), req)
+        );
+        assertEquals(400, replayEx.getStatusCode().value());
+    }
 }

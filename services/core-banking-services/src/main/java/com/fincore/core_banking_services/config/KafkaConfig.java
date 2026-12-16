@@ -145,6 +145,14 @@ public class KafkaConfig {
     }
 
     @Bean
+    public NewTopic customerLoginOtpRequestedTopic() {
+        return TopicBuilder.name("customer.login_otp.requested")
+                .partitions(3)
+                .replicas(1)
+                .build();
+    }
+
+    @Bean
     public ObjectMapper objectMapper() {
         ObjectMapper mapper = new ObjectMapper();
         mapper.findAndRegisterModules();

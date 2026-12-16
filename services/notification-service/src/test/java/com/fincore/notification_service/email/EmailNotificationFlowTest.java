@@ -231,4 +231,50 @@ class EmailNotificationFlowTest {
         assertEquals("XXXX-XXXX-0001", SensitiveMaskingUtil.maskAccountNumber("1000-0000-0001"));
         assertEquals("192.168.xxx.xxx", SensitiveMaskingUtil.maskIpAddress("192.168.1.44"));
     }
+
+    @Test
+    void testCustomerLoginOtpEvent_sendsOtpEmailOmittedFromSubjectAndDeduplicatesReplay() throws Exception {
+        String eventId = UUID.randomUUID().toString();
+        String challengeId = UUID.randomUUID().toString();
+        String customerId = UUID.randomUUID().toString();
+        String otpCode = "482915";
+        String payload = """
+                {
+                  "eventId": "%s",
+                  "challengeId": "%s",
+                  "customerId": "%s",
+                  "customerName": "Ankit Verma",
+                  "email": "ankit@gmail.com",
+                  "otpCode": "%s",
+                  "expiresInSeconds": 300,
+                  "ipAddress": "192.168.1.55",
+                  "userAgent": "Chrome",
+                  "requestedAt": "2026-12-15T10:00:00Z"
+                }
+                """.formatted(eventId, challengeId, customerId, otpCode);
+
+        when(processedEventRepository.existsByIdempotencyKey("customer.login_otp.requested:" + eventId))
+                .thenReturn(false)
+                .thenReturn(true);
+
+        listener.onCustomerLoginOtpRequested(payload);
+        listener.onCustomerLoginOtpRequested(payload); // Kafka replay
+
+        ArgumentCaptor<MimeMessage> mailCap = ArgumentCaptor.forClass(MimeMessage.class);
+        verify(javaMailSender, times(1)).send(mailCap.capture());
+
+        StringBuilder rawMail = new StringBuilder();
+        try (var baos = new java.io.ByteArrayOutputStream()) {
+            mailCap.getValue().writeTo(baos);
+            rawMail.append(baos.toString(StandardCharsets.UTF_8));
+        }
+        assertTrue(rawMail.toString().contains(otpCode));
+
+        ArgumentCaptor<EmailLog> logCap = ArgumentCaptor.forClass(EmailLog.class);
+        verify(emailLogRepository, times(1)).save(logCap.capture());
+        assertEquals("LOGIN_OTP", logCap.getValue().getEmailType());
+        assertEquals("SENT", logCap.getValue().getStatus());
+        assertEquals("an***@gmail.com", logCap.getValue().getRecipientEmail());
+        assertFalse(logCap.getValue().getSubject().contains(otpCode));
+    }
 }

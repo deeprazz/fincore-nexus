@@ -345,6 +345,88 @@ export function AuthProvider({ children }) {
     return null;
   }, [auth]);
 
+  async function requestLoginOtp(username, password) {
+    const token = btoa(unescape(encodeURIComponent(`${username}:${password}`)));
+    const response = await fetch(`${API_BASE_URL}/auth/otp/request`, {
+      method: "POST",
+      headers: {
+        Authorization: `Basic ${token}`,
+      },
+    });
+    if (response.status === 401 || response.status === 403) {
+      throw new Error("Invalid username or password.");
+    }
+    if (!response.ok) {
+      let msg = "Unable to send login OTP.";
+      try {
+        const body = await response.json();
+        if (body?.message) msg = body.message;
+      } catch {
+        // ignore parse errors
+      }
+      throw new Error(msg);
+    }
+    return response.json();
+  }
+
+  async function verifyLoginOtp(username, password, challengeId, otp) {
+    const token = btoa(unescape(encodeURIComponent(`${username}:${password}`)));
+    const verifyRes = await fetch(`${API_BASE_URL}/auth/otp/verify`, {
+      method: "POST",
+      headers: {
+        Authorization: `Basic ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        challengeId,
+        otp: (otp || "").trim(),
+      }),
+    });
+    if (!verifyRes.ok) {
+      let msg = "Invalid or expired OTP code.";
+      try {
+        const body = await verifyRes.json();
+        if (body?.message) msg = body.message;
+      } catch {
+        // ignore parse errors
+      }
+      throw new Error(msg);
+    }
+    const meData = await verifyRes.json();
+
+    let portalData = null;
+    try {
+      const portalRes = await fetch(`${API_BASE_URL}/customer-portal/me`, {
+        headers: {
+          Authorization: `Basic ${token}`,
+        },
+      });
+      if (portalRes.ok) {
+        const pData = await portalRes.json();
+        portalData = pData
+          ? {
+              ...pData,
+              id: pData.id || pData.customerId,
+              customerId: pData.customerId || pData.id,
+            }
+          : null;
+      }
+    } catch {
+      // ignore
+    }
+
+    const authData = {
+      username,
+      password,
+      role: meData?.role || "CUSTOMER",
+      roles: meData?.roles || ["ROLE_CUSTOMER"],
+      customerId: portalData?.customerId || portalData?.id,
+    };
+    setCustomerPortal(portalData);
+    setAuth(authData);
+    return { role: authData.role, portalData };
+  }
+
   return (
     <AuthContext.Provider
       value={{
@@ -352,6 +434,8 @@ export function AuthProvider({ children }) {
         customerPortal,
         setCustomerPortal,
         login,
+        requestLoginOtp,
+        verifyLoginOtp,
         loginWithToken,
         loginWithKeycloak,
         logout,

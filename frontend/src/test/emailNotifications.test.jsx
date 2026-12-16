@@ -1,10 +1,17 @@
 import React from "react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
 import { PortalStatements } from "../features/customer-portal/PortalStatements";
 import EmailLogsPage from "../features/notifications/EmailLogsPage";
+import LoginPage from "../features/auth/LoginPage";
+import { ThemeProvider } from "../context/ThemeContext";
 import * as portalApi from "../api/portal";
 import * as notificationsApi from "../api/notifications";
+
+const mockLogin = vi.fn();
+const mockRequestLoginOtp = vi.fn();
+const mockVerifyLoginOtp = vi.fn();
 
 const mockAuthState = {
   auth: { username: "ankit@gmail.com", role: "CUSTOMER", customerId: "cust-1" },
@@ -13,6 +20,10 @@ const mockAuthState = {
     kycStatus: "VERIFIED",
     accounts: [{ id: "acc-1", accountNumber: "1000-0000-0001", balance: 15000 }],
   },
+  login: mockLogin,
+  requestLoginOtp: mockRequestLoginOtp,
+  verifyLoginOtp: mockVerifyLoginOtp,
+  isKeycloakMode: false,
 };
 
 const mockSetError = vi.fn();
@@ -109,5 +120,49 @@ describe("Customer Statement Email & Staff Email Audit Logs UI", () => {
       expect(triggerSpy).toHaveBeenCalled();
     });
     expect(mockSetSuccess).toHaveBeenCalledWith(expect.stringContaining("2 statement PDFs"));
+  });
+
+  it("executes 2-step customer login OTP flow on LoginPage", async () => {
+    mockRequestLoginOtp.mockReset().mockResolvedValue({
+      challengeId: "chal-123",
+      maskedEmail: "an***@gmail.com",
+      expiresInSeconds: 300,
+    });
+    mockVerifyLoginOtp.mockReset().mockResolvedValue({
+      role: "CUSTOMER",
+      portalData: { customerId: "cust-1" },
+    });
+
+    const { container } = render(
+      <ThemeProvider>
+        <MemoryRouter>
+          <LoginPage />
+        </MemoryRouter>
+      </ThemeProvider>
+    );
+
+    const customerTab = screen.getByRole("button", { name: /Customer Banking/i });
+    fireEvent.click(customerTab);
+
+    const textInput = container.querySelector('input:not([type="password"])');
+    const passInput = container.querySelector('input[type="password"]');
+    fireEvent.change(textInput, { target: { value: "ankit@gmail.com" } });
+    fireEvent.change(passInput, { target: { value: "Customer@123" } });
+
+    fireEvent.click(screen.getByRole("button", { name: /Send Login OTP/i }));
+
+    await waitFor(() => {
+      expect(mockRequestLoginOtp).toHaveBeenCalledWith("ankit@gmail.com", "Customer@123");
+    });
+
+    const otpInput = await screen.findByLabelText(/6-Digit Verification Code/i);
+    expect(screen.getByRole("link", { name: /Open Mailpit Inbox/i })).toHaveAttribute("href", "http://localhost:8025");
+
+    fireEvent.change(otpInput, { target: { value: "482915" } });
+    fireEvent.click(screen.getByRole("button", { name: /Verify OTP & Sign in/i }));
+
+    await waitFor(() => {
+      expect(mockVerifyLoginOtp).toHaveBeenCalledWith("ankit@gmail.com", "Customer@123", "chal-123", "482915");
+    });
   });
 });
