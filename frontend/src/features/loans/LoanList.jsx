@@ -202,10 +202,10 @@ export function LoanList({
                       </td>
                       <td className="customer-cell">
                         <div>
-                          <strong style={{ color: "var(--text-primary, #edf3fb)", fontSize: "13px", display: "block" }}>
+                          <strong style={{ color: "var(--text-primary, #dcdcdc)", fontSize: "13px", display: "block" }}>
                             {cust?.name || (loan.customerId ? `Cust #${String(loan.customerId).slice(0, 8)}` : "N/A")}
                           </strong>
-                          <small style={{ color: "var(--text-secondary, #8fa3bd)", fontSize: "11px", display: "block" }}>
+                          <small style={{ color: "var(--text-secondary, #a6a6a6)", fontSize: "11px", display: "block" }}>
                             {cust?.email || (loan.customerId ? `CUST-${String(loan.customerId).replace(/-/g, "").slice(0, 8).toUpperCase()}` : "")}
                           </small>
                           {cust?.kycStatus && (
@@ -222,7 +222,7 @@ export function LoanList({
                       <td>
                         <div>{loan.tenureMonths}m</div>
                         {loan.startDate && (
-                          <small style={{ color: "var(--text-muted, #8fa3bd)", fontSize: "10px", display: "block" }}>
+                          <small style={{ color: "var(--text-muted, #a6a6a6)", fontSize: "10px", display: "block" }}>
                             Due: {formatDate(loan.startDate)}
                           </small>
                         )}

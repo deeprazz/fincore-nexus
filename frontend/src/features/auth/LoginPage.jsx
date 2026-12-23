@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { Activity, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { Landmark, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import ThemeToggle from "../../components/ui/ThemeToggle";
 
@@ -108,7 +108,7 @@ export function LoginPage() {
       <form className="login-card" onSubmit={handleSubmit}>
         <div className="login-brand-header">
           <div className="brand-mark login-mark">
-            <Activity size={24} />
+            <Landmark size={24} />
           </div>
           <div>
             <div className="brand-name">FinCore Nexus</div>
@@ -203,8 +203,8 @@ export function LoginPage() {
             style={{
               padding: "14px",
               borderRadius: "10px",
-              border: "1px solid #93c5fd",
-              background: "rgba(37, 99, 235, 0.08)",
+              border: "1px solid var(--border-color, #27272a)",
+              background: "var(--surface-color, rgba(161, 161, 170, 0.08))",
               marginBottom: "12px",
             }}
           >
@@ -214,12 +214,12 @@ export function LoginPage() {
                 href="http://localhost:8025"
                 target="_blank"
                 rel="noreferrer"
-                style={{ fontSize: "0.8rem", fontWeight: 600, color: "#2563eb", textDecoration: "none" }}
+                style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--text-primary)", textDecoration: "none" }}
               >
                 Open Mailpit Inbox
               </a>
             </div>
-            <p style={{ margin: "0 0 10px", fontSize: "0.82rem", color: "#64748b" }}>
+            <p style={{ margin: "0 0 10px", fontSize: "0.82rem", color: "#71717a" }}>
               Enter the 6-digit OTP sent to <strong>{otpChallenge.maskedEmail}</strong>. Valid for {Math.max(1, Math.round((otpChallenge.expiresInSeconds || 300) / 60))} min.
             </p>
             <label htmlFor="login-otp-input" style={{ display: "block", fontSize: "0.82rem", fontWeight: 600, marginBottom: "4px" }}>

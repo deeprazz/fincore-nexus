@@ -54,7 +54,7 @@ export default function KycReviewQueue({ applications = [], onRefresh, onNewAppl
           <div style={{ position: "relative", minWidth: "240px" }}>
             <Search
               size={14}
-              style={{ position: "absolute", left: "12px", top: "11px", color: "var(--muted, #64748b)" }}
+              style={{ position: "absolute", left: "12px", top: "11px", color: "var(--muted, #71717a)" }}
             />
             <input
               type="text"
@@ -101,7 +101,7 @@ export default function KycReviewQueue({ applications = [], onRefresh, onNewAppl
                   <tr key={app.id}>
                     <td>
                       <div style={{ fontWeight: 600 }}>{app.fullName}</div>
-                      <div style={{ fontSize: "11px", color: "var(--muted, #64748b)", fontFamily: "monospace" }}>
+                      <div style={{ fontSize: "11px", color: "var(--muted, #71717a)", fontFamily: "monospace" }}>
                         {new Date(app.createdAt).toLocaleDateString()}
                       </div>
                     </td>
@@ -112,7 +112,7 @@ export default function KycReviewQueue({ applications = [], onRefresh, onNewAppl
                       {app.aadhaarMasked}
                     </td>
                     <td>
-                      <span style={{ color: "#3b82f6", background: "rgba(59, 130, 246, 0.12)", border: "1px solid rgba(59, 130, 246, 0.25)", padding: "3px 8px", borderRadius: "6px", fontSize: "11px", fontWeight: 600 }}>
+                      <span style={{ color: "#d4d4d8", background: "rgba(161, 161, 170, 0.12)", border: "1px solid rgba(161, 161, 170, 0.25)", padding: "3px 8px", borderRadius: "6px", fontSize: "11px", fontWeight: 600 }}>
                         {app.ocrStatus} ({Number(app.ocrConfidence).toFixed(0)}%)
                       </span>
                     </td>

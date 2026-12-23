@@ -17,13 +17,13 @@
 
 @keyframes nodeHaloPulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7);
+    box-shadow: 0 0 0 0 rgba(161, 161, 170, 0.7);
   }
   70% {
-    box-shadow: 0 0 0 7px rgba(37, 99, 235, 0);
+    box-shadow: 0 0 0 7px rgba(161, 161, 170, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+    box-shadow: 0 0 0 0 rgba(161, 161, 170, 0);
   }
 }
 
@@ -69,41 +69,41 @@
 :root,
 [data-theme="dark"],
 .theme-dark {
-  --saga-bg: #101726;
-  --saga-border: #1e293b;
-  --saga-border-subtle: #141e30;
-  --saga-text-primary: #f8fafc;
-  --saga-text-secondary: #cbd5e1;
-  --saga-text-muted: #94a3b8;
+  --saga-bg: #1b1b1b;
+  --saga-border: #18181b;
+  --saga-border-subtle: #222222;
+  --saga-text-primary: #f9fafb;
+  --saga-text-secondary: #d4d4d8;
+  --saga-text-muted: #a1a1aa;
   --saga-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45), 0 8px 10px -6px rgba(0, 0, 0, 0.35);
   --saga-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
 
   /* Hero & Strip */
-  --saga-hero-bg: linear-gradient(135deg, #131d2e 0%, #0d1522 100%);
-  --saga-hero-border: #24334a;
-  --saga-hero-amount: #38bdf8;
-  --saga-account-pill-bg: #090e17;
+  --saga-hero-bg: linear-gradient(135deg, #202020 0%, #181818 100%);
+  --saga-hero-border: #373737;
+  --saga-hero-amount: #e4e4e7;
+  --saga-account-pill-bg: #101010;
 
   /* Stepper */
-  --saga-stepper-track: #1e293b;
-  --saga-stepper-node-pending-bg: #0c1320;
-  --saga-stepper-node-pending-border: #24334a;
+  --saga-stepper-track: #18181b;
+  --saga-stepper-node-pending-bg: #292929;
+  --saga-stepper-node-pending-border: #373737;
 
   /* Stages Grid Cards */
-  --saga-card-bg: #0c1320;
-  --saga-card-hover-bg: #121c2e;
-  --saga-card-border: #1a2536;
-  --saga-card-active-border: #3b82f6;
-  --saga-card-active-bg: rgba(59, 130, 246, 0.08);
+  --saga-card-bg: #292929;
+  --saga-card-hover-bg: #202020;
+  --saga-card-border: #282828;
+  --saga-card-active-border: #d4d4d8;
+  --saga-card-active-bg: rgba(161, 161, 170, 0.08);
 
   /* Badges */
   --saga-badge-success-bg: rgba(16, 185, 129, 0.16);
   --saga-badge-success-text: #34d399;
   --saga-badge-success-border: rgba(16, 185, 129, 0.4);
 
-  --saga-badge-active-bg: rgba(59, 130, 246, 0.16);
-  --saga-badge-active-text: #60a5fa;
-  --saga-badge-active-border: rgba(59, 130, 246, 0.4);
+  --saga-badge-active-bg: rgba(161, 161, 170, 0.16);
+  --saga-badge-active-text: #e4e4e7;
+  --saga-badge-active-border: rgba(161, 161, 170, 0.4);
 
   --saga-badge-error-bg: rgba(239, 68, 68, 0.16);
   --saga-badge-error-text: #f87171;
@@ -114,54 +114,54 @@
   --saga-badge-review-border: rgba(245, 158, 11, 0.4);
 
   /* Buttons */
-  --saga-btn-primary-bg: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  --saga-btn-primary-bg: linear-gradient(135deg, #d4d4d8 0%, #18181b 100%);
   --saga-btn-primary-text: #ffffff;
-  --saga-btn-primary-shadow: 0 4px 14px rgba(59, 130, 246, 0.4);
+  --saga-btn-primary-shadow: 0 4px 14px rgba(161, 161, 170, 0.4);
 
-  --saga-btn-secondary-bg: #172132;
-  --saga-btn-secondary-border: #2c3a50;
-  --saga-btn-secondary-text: #e2e8f0;
-  --saga-btn-secondary-hover: #223048;
+  --saga-btn-secondary-bg: #242424;
+  --saga-btn-secondary-border: #3e3e3e;
+  --saga-btn-secondary-text: #e4e4e7;
+  --saga-btn-secondary-hover: #353535;
 }
 
 /* Light Theme Overrides */
 [data-theme="light"],
 .theme-light {
   --saga-bg: #ffffff;
-  --saga-border: #e2e8f0;
-  --saga-border-subtle: #f1f5f9;
-  --saga-text-primary: #0f172a;
-  --saga-text-secondary: #334155;
-  --saga-text-muted: #64748b;
+  --saga-border: #e4e4e7;
+  --saga-border-subtle: #f4f4f5;
+  --saga-text-primary: #09090b;
+  --saga-text-secondary: #3f3f46;
+  --saga-text-muted: #71717a;
   --saga-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.06), 0 4px 8px -4px rgba(0, 0, 0, 0.02);
   --saga-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
 
   /* Hero & Strip */
-  --saga-hero-bg: linear-gradient(135deg, #f8fafc 0%, #f0fdf4 100%);
-  --saga-hero-border: #e2e8f0;
-  --saga-hero-amount: #0284c7;
+  --saga-hero-bg: linear-gradient(135deg, #f9fafb 0%, #f0fdf4 100%);
+  --saga-hero-border: #e4e4e7;
+  --saga-hero-amount: #18181b;
   --saga-account-pill-bg: #ffffff;
 
   /* Stepper */
-  --saga-stepper-track: #e2e8f0;
-  --saga-stepper-node-pending-bg: #f8fafc;
-  --saga-stepper-node-pending-border: #cbd5e1;
+  --saga-stepper-track: #e4e4e7;
+  --saga-stepper-node-pending-bg: #f9fafb;
+  --saga-stepper-node-pending-border: #d4d4d8;
 
   /* Stages Grid Cards */
-  --saga-card-bg: #f8fafc;
-  --saga-card-hover-bg: #f1f5f9;
-  --saga-card-border: #e2e8f0;
-  --saga-card-active-border: #2563eb;
-  --saga-card-active-bg: #eff6ff;
+  --saga-card-bg: #f9fafb;
+  --saga-card-hover-bg: #f4f4f5;
+  --saga-card-border: #e4e4e7;
+  --saga-card-active-border: #18181b;
+  --saga-card-active-bg: #f4f4f5;
 
   /* Badges */
   --saga-badge-success-bg: #ecfdf5;
   --saga-badge-success-text: #059669;
   --saga-badge-success-border: #a7f3d0;
 
-  --saga-badge-active-bg: #eff6ff;
-  --saga-badge-active-text: #1d4ed8;
-  --saga-badge-active-border: #bfdbfe;
+  --saga-badge-active-bg: #f4f4f5;
+  --saga-badge-active-text: #27272a;
+  --saga-badge-active-border: #d4d4d8;
 
   --saga-badge-error-bg: #fef2f2;
   --saga-badge-error-text: #dc2626;
@@ -172,14 +172,14 @@
   --saga-badge-review-border: #fde68a;
 
   /* Buttons */
-  --saga-btn-primary-bg: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  --saga-btn-primary-bg: linear-gradient(135deg, #18181b 0%, #27272a 100%);
   --saga-btn-primary-text: #ffffff;
-  --saga-btn-primary-shadow: 0 4px 14px rgba(37, 99, 235, 0.28);
+  --saga-btn-primary-shadow: 0 4px 14px rgba(161, 161, 170, 0.28);
 
-  --saga-btn-secondary-bg: #f8fafc;
-  --saga-btn-secondary-border: #cbd5e1;
-  --saga-btn-secondary-text: #1e293b;
-  --saga-btn-secondary-hover: #e2e8f0;
+  --saga-btn-secondary-bg: #f9fafb;
+  --saga-btn-secondary-border: #d4d4d8;
+  --saga-btn-secondary-text: #18181b;
+  --saga-btn-secondary-hover: #e4e4e7;
 }
 
 /* ==============================================================================
@@ -353,7 +353,7 @@
   left: 20px;
   top: 11px;
   height: 2px;
-  background: linear-gradient(90deg, #10b981 0%, #3b82f6 100%);
+  background: linear-gradient(90deg, #10b981 0%, #d4d4d8 100%);
   border-radius: 2px;
   z-index: 2;
   transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -396,9 +396,9 @@
 }
 
 .saga-stepper-node.active {
-  background: #2563eb;
+  background: #18181b;
   color: #ffffff;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 0 0 3px rgba(161, 161, 170, 0.3);
   animation: nodeHaloPulse 1.8s infinite;
 }
 
@@ -470,7 +470,7 @@
 .saga-compact-stage-card.active {
   border-color: var(--saga-card-active-border);
   background: var(--saga-card-active-bg);
-  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.35), 0 2px 6px rgba(37, 99, 235, 0.08);
+  box-shadow: 0 0 0 1px rgba(161, 161, 170, 0.35), 0 2px 6px rgba(161, 161, 170, 0.08);
 }
 
 .saga-stage-left {
@@ -838,21 +838,21 @@
   font-size: 10.5px;
   font-weight: 600;
   cursor: pointer;
-  background: var(--saga-account-pill-bg, #090e17);
-  border: 1px solid var(--saga-card-border, #1a2536);
-  color: var(--saga-text-muted, #94a3b8);
+  background: var(--saga-account-pill-bg, #101010);
+  border: 1px solid var(--saga-card-border, #282828);
+  color: var(--saga-text-muted, #a1a1aa);
   transition: all 0.15s ease;
 }
 
 .saga-sound-toggle-btn:hover {
-  color: var(--saga-text-primary, #f8fafc);
-  border-color: var(--saga-card-active-border, #3b82f6);
+  color: var(--saga-text-primary, #f9fafb);
+  border-color: var(--saga-card-active-border, #d4d4d8);
 }
 
 .saga-sound-toggle-btn.active {
-  color: #38bdf8;
-  border-color: rgba(56, 189, 248, 0.4);
-  background: rgba(56, 189, 248, 0.1);
+  color: #e4e4e7;
+  border-color: rgba(212, 212, 216, 0.4);
+  background: rgba(212, 212, 216, 0.1);
 }
 
 .saga-sound-toggle-btn.muted {
@@ -861,16 +861,16 @@
 
 [data-theme="light"] .saga-sound-toggle-btn,
 .theme-light .saga-sound-toggle-btn {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
-  color: #64748b;
+  background: #f4f4f5;
+  border-color: #d4d4d8;
+  color: #71717a;
 }
 
 [data-theme="light"] .saga-sound-toggle-btn.active,
 .theme-light .saga-sound-toggle-btn.active {
-  color: #0284c7;
-  border-color: #bae6fd;
-  background: #f0f9ff;
+  color: #18181b;
+  border-color: #e4e4e7;
+  background: #dfdfdf;
 }
 
 /* --- Validation Tick Animations --- */

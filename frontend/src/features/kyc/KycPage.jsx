@@ -140,7 +140,7 @@ export default function KycPage() {
               <h3 className="text-2xl font-bold mt-1">{approved} / {total}</h3>
               <p className="kyc-caption mt-0.5">2.1M scale architecture</p>
             </div>
-            <div className="p-2 rounded-lg" style={{ background: "rgba(59, 130, 246, 0.15)", color: "#60a5fa" }}>
+            <div className="p-2 rounded-lg" style={{ background: "rgba(161, 161, 170, 0.15)", color: "#e4e4e7" }}>
               <UserCheck className="w-5 h-5" />
             </div>
           </div>
@@ -176,10 +176,10 @@ export default function KycPage() {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-[11px] font-semibold text-muted uppercase tracking-wider">PCI-DSS Compliance</p>
-              <h3 className="text-2xl font-bold mt-1" style={{ color: "#38bdf8" }}>{pciScore}</h3>
+              <h3 className="text-2xl font-bold mt-1" style={{ color: "#e4e4e7" }}>{pciScore}</h3>
               <p className="kyc-caption mt-0.5">AES-256 &amp; Audit Chain</p>
             </div>
-            <div className="p-2 rounded-lg" style={{ background: "rgba(56, 189, 248, 0.15)", color: "#38bdf8" }}>
+            <div className="p-2 rounded-lg" style={{ background: "rgba(212, 212, 216, 0.15)", color: "#e4e4e7" }}>
               <ShieldCheck className="w-5 h-5" />
             </div>
           </div>

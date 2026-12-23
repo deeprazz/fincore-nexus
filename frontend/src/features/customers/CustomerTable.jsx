@@ -38,7 +38,7 @@ export function CustomerTable({
               <tr key={customer.id}>
                 <td>
                   <strong>{customer.name}</strong>
-                  <div style={{ fontSize: "11px", color: "var(--muted, #64748b)", fontFamily: "monospace" }}>
+                  <div style={{ fontSize: "11px", color: "var(--muted, #71717a)", fontFamily: "monospace" }}>
                     CUST-{String(customer.id).replace(/-/g, "").slice(0, 8).toUpperCase()}
                   </div>
                 </td>

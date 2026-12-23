@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Activity, ShieldCheck } from "lucide-react";
+import { Landmark, ShieldCheck } from "lucide-react";
 import { registerCustomer } from "../../api/portal";
 import ThemeToggle from "../../components/ui/ThemeToggle";
 
@@ -74,7 +74,7 @@ export function RegisterPage() {
       <form className="login-card" style={{ maxWidth: "480px" }} onSubmit={handleSubmit}>
         <div className="login-brand-header">
           <div className="brand-mark login-mark">
-            <Activity size={24} />
+            <Landmark size={24} />
           </div>
           <div>
             <div className="brand-name">FinCore Nexus</div>

@@ -631,7 +631,7 @@ export function PortalLoans() {
                   <CheckCircle2 size={18} color="#10b981" />
                   <strong style={{ color: "#10b981" }}>Application Registered</strong>
                 </div>
-                <p style={{ margin: "0 0 10px", fontSize: "12px", color: "var(--text-secondary, #aebbd0)" }}>
+                <p style={{ margin: "0 0 10px", fontSize: "12px", color: "var(--text-secondary, #bfbfbf)" }}>
                   Your reference ID is <strong>APP-{String(createdApplication.id).slice(0, 8).toUpperCase()}</strong>.
                   Our automated credit engine has received your application.
                 </p>
@@ -672,9 +672,9 @@ export function PortalLoans() {
 
           {loans.length === 0 ? (
             <div style={{ textAlign: "center", padding: "48px 20px" }}>
-              <Landmark size={44} style={{ color: "var(--text-secondary, #6f829b)", margin: "0 auto 12px" }} />
-              <h4 style={{ color: "var(--text-primary, #edf3fb)", margin: "0 0 6px" }}>No Loans Originated Yet</h4>
-              <p style={{ color: "var(--text-secondary, #8fa3bd)", fontSize: "13px", maxWidth: "400px", margin: "0 auto 16px" }}>
+              <Landmark size={44} style={{ color: "var(--text-secondary, #858585)", margin: "0 auto 12px" }} />
+              <h4 style={{ color: "var(--text-primary, #dcdcdc)", margin: "0 0 6px" }}>No Loans Originated Yet</h4>
+              <p style={{ color: "var(--text-secondary, #a6a6a6)", fontSize: "13px", maxWidth: "400px", margin: "0 auto 16px" }}>
                 You currently have no active or historical loans with FinCore. Apply today for instant approval and flexible EMI terms.
               </p>
               <button
@@ -708,7 +708,7 @@ export function PortalLoans() {
                     >
                       <div>
                         <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                          <span style={{ fontFamily: "monospace", fontWeight: 700, color: "#82b6ff", fontSize: "14px" }}>
+                          <span style={{ fontFamily: "monospace", fontWeight: 700, color: "#adadad", fontSize: "14px" }}>
                             LN-{String(loan.id).slice(0, 8).toUpperCase()}
                           </span>
                           <span
@@ -723,18 +723,18 @@ export function PortalLoans() {
                             {loan.status === "PENDING_DISBURSEMENT" ? "PENDING DISBURSEMENT" : loan.status}
                           </span>
                         </div>
-                        <small style={{ color: "var(--text-secondary, #8fa3bd)", fontSize: "11px", marginTop: "4px", display: "block" }}>
+                        <small style={{ color: "var(--text-secondary, #a6a6a6)", fontSize: "11px", marginTop: "4px", display: "block" }}>
                           Tenure: {loan.tenureMonths} Months · Rate: {(Number(loan.interestRate || 0.1) * 100).toFixed(1)}% p.a.
                         </small>
-                        <div style={{ display: "flex", gap: "10px", marginTop: "6px", fontSize: "11px", color: "var(--text-secondary, #8fa3bd)", flexWrap: "wrap", alignItems: "center" }}>
+                        <div style={{ display: "flex", gap: "10px", marginTop: "6px", fontSize: "11px", color: "var(--text-secondary, #a6a6a6)", flexWrap: "wrap", alignItems: "center" }}>
                           <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
-                            <Calendar size={12} color="#60a5fa" />
-                            <span>Start: <strong style={{ color: "var(--text-primary, #edf3fb)" }}>{formatDate(loan.startDate || loan.disbursedAt)}</strong></span>
+                            <Calendar size={12} color="#e4e4e7" />
+                            <span>Start: <strong style={{ color: "var(--text-primary, #dcdcdc)" }}>{formatDate(loan.startDate || loan.disbursedAt)}</strong></span>
                           </span>
                           <span>·</span>
                           <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
                             <Calendar size={12} color="#a78bfa" />
-                            <span>Maturity: <strong style={{ color: "var(--text-primary, #edf3fb)" }}>{formatDate(loan.endDate)}</strong></span>
+                            <span>Maturity: <strong style={{ color: "var(--text-primary, #dcdcdc)" }}>{formatDate(loan.endDate)}</strong></span>
                           </span>
                           {loan.startDate && (
                             <>
@@ -751,15 +751,15 @@ export function PortalLoans() {
                       {/* Financials */}
                       <div style={{ display: "flex", gap: "20px", alignItems: "center", flexWrap: "wrap" }}>
                         <div>
-                          <small style={{ color: "var(--text-secondary, #8fa3bd)", fontSize: "10px", display: "block" }}>
+                          <small style={{ color: "var(--text-secondary, #a6a6a6)", fontSize: "10px", display: "block" }}>
                             PRINCIPAL
                           </small>
-                          <strong style={{ color: "var(--text-primary, #edf3fb)", fontSize: "14px" }}>
+                          <strong style={{ color: "var(--text-primary, #dcdcdc)", fontSize: "14px" }}>
                             {money(loan.principalAmount)}
                           </strong>
                         </div>
                         <div>
-                          <small style={{ color: "var(--text-secondary, #8fa3bd)", fontSize: "10px", display: "block" }}>
+                          <small style={{ color: "var(--text-secondary, #a6a6a6)", fontSize: "10px", display: "block" }}>
                             OUTSTANDING
                           </small>
                           <strong style={{ color: "#ef4444", fontSize: "14px" }}>
@@ -767,7 +767,7 @@ export function PortalLoans() {
                           </strong>
                         </div>
                         <div>
-                          <small style={{ color: "var(--text-secondary, #8fa3bd)", fontSize: "10px", display: "block" }}>
+                          <small style={{ color: "var(--text-secondary, #a6a6a6)", fontSize: "10px", display: "block" }}>
                             MONTHLY EMI
                           </small>
                           <strong style={{ color: "#10b981", fontSize: "14px" }}>
@@ -775,10 +775,10 @@ export function PortalLoans() {
                           </strong>
                         </div>
                         <div>
-                          <small style={{ color: "var(--text-secondary, #8fa3bd)", fontSize: "10px", display: "block" }}>
+                          <small style={{ color: "var(--text-secondary, #a6a6a6)", fontSize: "10px", display: "block" }}>
                             FIRST DUE DATE
                           </small>
-                          <strong style={{ color: "#60a5fa", fontSize: "13px" }}>
+                          <strong style={{ color: "#e4e4e7", fontSize: "13px" }}>
                             {formatDate(loan.startDate || loan.disbursedAt)}
                           </strong>
                         </div>
@@ -822,8 +822,8 @@ export function PortalLoans() {
                       <div
                         style={{
                           padding: "16px",
-                          background: "var(--bg-tertiary, #151f2c)",
-                          borderTop: "1px solid var(--border-color, #283446)",
+                          background: "var(--bg-tertiary, #202020)",
+                          borderTop: "1px solid var(--border-color, #27272a)",
                         }}
                       >
                         <form
@@ -832,7 +832,7 @@ export function PortalLoans() {
                         >
                           <div style={{ display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap" }}>
                             {customerAccounts.length > 0 && (
-                              <label style={{ fontSize: "12px", color: "var(--text-primary, #edf3fb)", display: "flex", alignItems: "center", gap: "8px" }}>
+                              <label style={{ fontSize: "12px", color: "var(--text-primary, #dcdcdc)", display: "flex", alignItems: "center", gap: "8px" }}>
                                 <span>Debit From Account:</span>
                                 <select
                                   value={selectedDebitAccountId || (customerAccounts[0]?.id || "")}
@@ -840,9 +840,9 @@ export function PortalLoans() {
                                   style={{
                                     padding: "6px 10px",
                                     borderRadius: "6px",
-                                    border: "1px solid var(--border-color, #283446)",
-                                    background: "var(--card-bg, #0d141e)",
-                                    color: "var(--text-primary, #edf3fb)",
+                                    border: "1px solid var(--border-color, #27272a)",
+                                    background: "var(--card-bg, #161616)",
+                                    color: "var(--text-primary, #dcdcdc)",
                                     fontSize: "12px",
                                     minWidth: "220px",
                                   }}
@@ -856,7 +856,7 @@ export function PortalLoans() {
                               </label>
                             )}
 
-                            <label style={{ fontSize: "12px", color: "var(--text-primary, #edf3fb)", display: "flex", alignItems: "center", gap: "8px" }}>
+                            <label style={{ fontSize: "12px", color: "var(--text-primary, #dcdcdc)", display: "flex", alignItems: "center", gap: "8px" }}>
                               <span>Amount (₹):</span>
                               <input
                                 type="number"
@@ -870,9 +870,9 @@ export function PortalLoans() {
                                 style={{
                                   padding: "6px 10px",
                                   borderRadius: "6px",
-                                  border: "1px solid var(--border-color, #283446)",
-                                  background: "var(--card-bg, #0d141e)",
-                                  color: "var(--text-primary, #edf3fb)",
+                                  border: "1px solid var(--border-color, #27272a)",
+                                  background: "var(--card-bg, #161616)",
+                                  color: "var(--text-primary, #dcdcdc)",
                                   fontSize: "12px",
                                   minWidth: "140px",
                                 }}
@@ -900,7 +900,7 @@ export function PortalLoans() {
                             </button>
                           </div>
                           {Number(prepayAmount) > 0 && (
-                            <small style={{ color: "#60a5fa", fontSize: "11px" }}>
+                            <small style={{ color: "#e4e4e7", fontSize: "11px" }}>
                               ℹ {money(Number(prepayAmount))} will be immediately withdrawn from your bank account and applied against this loan facility.
                             </small>
                           )}
@@ -913,15 +913,15 @@ export function PortalLoans() {
                       <div
                         style={{
                           padding: "16px",
-                          borderTop: "1px solid var(--border-color, #283446)",
-                          background: "var(--bg-secondary, #0c121b)",
+                          borderTop: "1px solid var(--border-color, #27272a)",
+                          background: "var(--bg-secondary, #0c0c0e)",
                         }}
                       >
-                        <h4 style={{ fontSize: "13px", margin: "0 0 12px", color: "var(--text-primary, #edf3fb)" }}>
+                        <h4 style={{ fontSize: "13px", margin: "0 0 12px", color: "var(--text-primary, #dcdcdc)" }}>
                           Amortisation Schedule & Installment Tracking
                         </h4>
                         {loadingSchedule ? (
-                          <div style={{ textAlign: "center", padding: "20px", color: "var(--text-secondary, #8fa3bd)" }}>
+                          <div style={{ textAlign: "center", padding: "20px", color: "var(--text-secondary, #a6a6a6)" }}>
                             Loading schedule installments...
                           </div>
                         ) : (
@@ -960,9 +960,9 @@ export function PortalLoans() {
 
           {applications.length === 0 ? (
             <div style={{ textAlign: "center", padding: "48px 20px" }}>
-              <Clock size={44} style={{ color: "var(--text-secondary, #6f829b)", margin: "0 auto 12px" }} />
-              <h4 style={{ color: "var(--text-primary, #edf3fb)", margin: "0 0 6px" }}>No Loan Applications</h4>
-              <p style={{ color: "var(--text-secondary, #8fa3bd)", fontSize: "13px", maxWidth: "400px", margin: "0 auto 16px" }}>
+              <Clock size={44} style={{ color: "var(--text-secondary, #858585)", margin: "0 auto 12px" }} />
+              <h4 style={{ color: "var(--text-primary, #dcdcdc)", margin: "0 0 6px" }}>No Loan Applications</h4>
+              <p style={{ color: "var(--text-secondary, #a6a6a6)", fontSize: "13px", maxWidth: "400px", margin: "0 auto 16px" }}>
                 You have not submitted any credit applications yet. Submit an application in under 2 minutes.
               </p>
               <button
@@ -1001,7 +1001,7 @@ export function PortalLoans() {
 
                     return (
                       <tr key={app.id}>
-                        <td style={{ fontFamily: "monospace", fontWeight: 700, color: "#82b6ff" }}>
+                        <td style={{ fontFamily: "monospace", fontWeight: 700, color: "#adadad" }}>
                           APP-{String(app.id).slice(0, 8).toUpperCase()}
                         </td>
                         <td>
@@ -1041,7 +1041,7 @@ export function PortalLoans() {
                             {app.status}
                           </span>
                         </td>
-                        <td style={{ fontSize: "11px", color: "var(--text-secondary, #8fa3bd)" }}>
+                        <td style={{ fontSize: "11px", color: "var(--text-secondary, #a6a6a6)" }}>
                           {app.rejectionReason || (app.status === "APPROVED" ? "Approved by Underwriter" : "Under review")}
                         </td>
                       </tr>
@@ -1064,7 +1064,7 @@ export function PortalLoans() {
               <span className="customer-eyebrow">PLAN YOUR FINANCES</span>
               <h3>Interactive Loan & EMI Calculator</h3>
             </div>
-            <Calculator size={18} style={{ color: "#82b6ff" }} />
+            <Calculator size={18} style={{ color: "#adadad" }} />
           </div>
 
           <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1.2fr) minmax(300px, 1fr)", gap: "24px", marginTop: "10px" }}>
@@ -1073,10 +1073,10 @@ export function PortalLoans() {
               {/* Amount Slider */}
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
-                  <span style={{ fontSize: "12px", color: "var(--text-secondary, #8fa3bd)" }}>
+                  <span style={{ fontSize: "12px", color: "var(--text-secondary, #a6a6a6)" }}>
                     Loan Amount
                   </span>
-                  <strong style={{ color: "var(--text-primary, #edf3fb)" }}>
+                  <strong style={{ color: "var(--text-primary, #dcdcdc)" }}>
                     {money(calcAmount)}
                   </strong>
                 </div>
@@ -1087,9 +1087,9 @@ export function PortalLoans() {
                   step="10000"
                   value={calcAmount}
                   onChange={(e) => setCalcAmount(Number(e.target.value))}
-                  style={{ width: "100%", accentColor: "var(--primary-color, #2563eb)" }}
+                  style={{ width: "100%", accentColor: "var(--primary-color, #18181b)" }}
                 />
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "10px", color: "var(--text-secondary, #6f829b)" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "10px", color: "var(--text-secondary, #858585)" }}>
                   <span>₹10,000</span>
                   <span>₹25,00,000</span>
                 </div>
@@ -1098,10 +1098,10 @@ export function PortalLoans() {
               {/* Interest Rate Slider */}
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
-                  <span style={{ fontSize: "12px", color: "var(--text-secondary, #8fa3bd)" }}>
+                  <span style={{ fontSize: "12px", color: "var(--text-secondary, #a6a6a6)" }}>
                     Interest Rate (% p.a.)
                   </span>
-                  <strong style={{ color: "var(--text-primary, #edf3fb)" }}>
+                  <strong style={{ color: "var(--text-primary, #dcdcdc)" }}>
                     {calcRate}%
                   </strong>
                 </div>
@@ -1112,9 +1112,9 @@ export function PortalLoans() {
                   step="0.25"
                   value={calcRate}
                   onChange={(e) => setCalcRate(Number(e.target.value))}
-                  style={{ width: "100%", accentColor: "var(--primary-color, #2563eb)" }}
+                  style={{ width: "100%", accentColor: "var(--primary-color, #18181b)" }}
                 />
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "10px", color: "var(--text-secondary, #6f829b)" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "10px", color: "var(--text-secondary, #858585)" }}>
                   <span>6% (Prime)</span>
                   <span>24% (Unsecured)</span>
                 </div>
@@ -1123,10 +1123,10 @@ export function PortalLoans() {
               {/* Tenure Slider */}
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
-                  <span style={{ fontSize: "12px", color: "var(--text-secondary, #8fa3bd)" }}>
+                  <span style={{ fontSize: "12px", color: "var(--text-secondary, #a6a6a6)" }}>
                     Tenure (Months)
                   </span>
-                  <strong style={{ color: "var(--text-primary, #edf3fb)" }}>
+                  <strong style={{ color: "var(--text-primary, #dcdcdc)" }}>
                     {calcTenure} Months ({(calcTenure / 12).toFixed(1)} yrs)
                   </strong>
                 </div>
@@ -1137,9 +1137,9 @@ export function PortalLoans() {
                   step="6"
                   value={calcTenure}
                   onChange={(e) => setCalcTenure(Number(e.target.value))}
-                  style={{ width: "100%", accentColor: "var(--primary-color, #2563eb)" }}
+                  style={{ width: "100%", accentColor: "var(--primary-color, #18181b)" }}
                 />
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "10px", color: "var(--text-secondary, #6f829b)" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "10px", color: "var(--text-secondary, #858585)" }}>
                   <span>6 Months</span>
                   <span>84 Months (7 Years)</span>
                 </div>
@@ -1179,7 +1179,7 @@ export function PortalLoans() {
                 style={{
                   height: "8px",
                   borderRadius: "999px",
-                  background: "#3b82f6",
+                  background: "#d4d4d8",
                   position: "relative",
                   overflow: "hidden",
                   display: "flex",

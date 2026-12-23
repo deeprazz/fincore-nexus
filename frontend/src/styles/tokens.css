@@ -2,26 +2,26 @@
 
 :root {
   font-family: "Inter", Arial, sans-serif;
-  color: #e8edf7;
-  background: #0a0e14;
+  color: #d8d8d8;
+  background: #09090b;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 
-  --bg: #0a0e14;
-  --panel: #121923;
-  --card-bg: #121923;
-  --surface-color: #0c121b;
-  --border: #283446;
-  --border-color: #283446;
-  --border-subtle: #1f293d;
-  --muted: #8b98ac;
-  --text-muted: #8b98ac;
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --blue: #2468d7;
-  --primary-color: #3b82f6;
-  --accent-cyan: #38bdf8;
+  --bg: #09090b;
+  --panel: #111114;
+  --card-bg: #111114;
+  --surface-color: #0c0c0e;
+  --border: #27272a;
+  --border-color: #27272a;
+  --border-subtle: #1f1f23;
+  --muted: #9c9c9c;
+  --text-muted: #9c9c9c;
+  --text-primary: #f9fafb;
+  --text-secondary: #d4d4d8;
+  --blue: #18181b;
+  --primary-color: #d4d4d8;
+  --accent-cyan: #e4e4e7;
   --success: #10b981;
   --warning: #f59e0b;
   --danger: #ef4444;

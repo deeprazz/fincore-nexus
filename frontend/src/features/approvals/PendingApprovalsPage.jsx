@@ -114,11 +114,11 @@ export function PendingApprovalsPage() {
     <div className="page-container" style={{ padding: "24px" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "20px" }}>
         <div>
-          <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--accent-primary, #3b82f6)", fontWeight: 600, fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px", color: "var(--accent-primary, #d4d4d8)", fontWeight: 600, fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.05em" }}>
             <ShieldAlert size={16} /> Dual Authorization Governance
           </div>
           <h1 style={{ fontSize: "1.75rem", fontWeight: 700, margin: "6px 0 4px" }}>High-Value Pending Approvals</h1>
-          <p style={{ color: "var(--text-muted, #94a3b8)", fontSize: "0.95rem", margin: 0 }}>
+          <p style={{ color: "var(--text-muted, #a1a1aa)", fontSize: "0.95rem", margin: 0 }}>
             Maker-Checker dual control for cash withdrawals and transfers exceeding the ₹200,000 threshold.
           </p>
         </div>
@@ -146,25 +146,25 @@ export function PendingApprovalsPage() {
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "16px", marginBottom: "24px" }}>
         <div className="panel" style={{ padding: "16px", borderRadius: "10px" }}>
-          <div style={{ fontSize: "0.8rem", color: "var(--text-muted, #94a3b8)", textTransform: "uppercase" }}>Queue Status</div>
+          <div style={{ fontSize: "0.8rem", color: "var(--text-muted, #a1a1aa)", textTransform: "uppercase" }}>Queue Status</div>
           <div style={{ fontSize: "1.8rem", fontWeight: 700, color: pendingCount > 0 ? "#f59e0b" : "#10b981", marginTop: "4px" }}>
             {pendingCount} Pending
           </div>
-          <small style={{ color: "var(--text-muted, #94a3b8)" }}>Awaiting manager review</small>
+          <small style={{ color: "var(--text-muted, #a1a1aa)" }}>Awaiting manager review</small>
         </div>
         <div className="panel" style={{ padding: "16px", borderRadius: "10px" }}>
-          <div style={{ fontSize: "0.8rem", color: "var(--text-muted, #94a3b8)", textTransform: "uppercase" }}>Security Rule</div>
-          <div style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--text-primary, #0f172a)", marginTop: "4px" }}>
+          <div style={{ fontSize: "0.8rem", color: "var(--text-muted, #a1a1aa)", textTransform: "uppercase" }}>Security Rule</div>
+          <div style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--text-primary, #09090b)", marginTop: "4px" }}>
             Maker ≠ Checker
           </div>
-          <small style={{ color: "var(--text-muted, #64748b)" }}>Initiator cannot approve own transfer</small>
+          <small style={{ color: "var(--text-muted, #71717a)" }}>Initiator cannot approve own transfer</small>
         </div>
         <div className="panel" style={{ padding: "16px", borderRadius: "10px" }}>
-          <div style={{ fontSize: "0.8rem", color: "var(--text-muted, #64748b)", textTransform: "uppercase" }}>Threshold</div>
-          <div style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--text-primary, #0f172a)", marginTop: "4px" }}>
+          <div style={{ fontSize: "0.8rem", color: "var(--text-muted, #71717a)", textTransform: "uppercase" }}>Threshold</div>
+          <div style={{ fontSize: "1.1rem", fontWeight: 600, color: "var(--text-primary, #09090b)", marginTop: "4px" }}>
             {money(200000)}
           </div>
-          <small style={{ color: "var(--text-muted, #94a3b8)" }}>Configurable fincore.approval.threshold</small>
+          <small style={{ color: "var(--text-muted, #a1a1aa)" }}>Configurable fincore.approval.threshold</small>
         </div>
       </div>
 
@@ -201,7 +201,7 @@ export function PendingApprovalsPage() {
                 const isPending = item.status === "PENDING_APPROVAL";
 
                 return (
-                  <tr key={item.id} style={{ borderTop: "1px solid var(--border-color, #1f293d)" }}>
+                  <tr key={item.id} style={{ borderTop: "1px solid var(--border-color, #1f1f23)" }}>
                     <td style={{ padding: "14px 16px" }}>
                       <span className={`transaction-type ${item.operationType?.toLowerCase()}`} style={{ fontWeight: 600, fontSize: "0.8rem", padding: "4px 8px", borderRadius: "4px" }}>
                         {item.operationType}

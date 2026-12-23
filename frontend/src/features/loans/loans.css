@@ -6,16 +6,16 @@
   gap: 4px;
   flex-wrap: wrap;
   margin-bottom: 24px;
-  background: #0b1329;
+  background: #292929;
   padding: 5px;
   border-radius: 12px;
-  border: 1px solid #1f293d;
+  border: 1px solid #1f1f23;
 }
 
 .loans-nav-tabs .tab-btn {
   background: transparent;
   border: 1px solid transparent;
-  color: #94a3b8;
+  color: #a1a1aa;
   padding: 8px 18px;
   border-radius: 8px;
   font-size: 13px;
@@ -30,15 +30,15 @@
 
 .loans-nav-tabs .tab-btn:hover {
   background: rgba(255, 255, 255, 0.05);
-  color: #f1f5f9;
+  color: #f4f4f5;
 }
 
 .loans-nav-tabs .tab-btn.active {
-  background: #2563eb;
-  border-color: #3b82f6;
+  background: #18181b;
+  border-color: #d4d4d8;
   color: #ffffff;
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 2px 8px rgba(161, 161, 170, 0.35);
 }
 
 /* Common Toolbars & Layout */
@@ -55,7 +55,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #0f1621;
+  background: #181818;
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 6px 12px;
@@ -82,7 +82,7 @@
 }
 
 .filter-group select {
-  background: #0f1621;
+  background: #181818;
   border: 1px solid var(--border);
   color: #fff;
   padding: 6px 12px;
@@ -111,9 +111,9 @@
 .status-badge.status-submitted,
 .status-badge.status-in_review,
 .status-badge.status-under_review {
-  background: rgba(59, 130, 246, 0.15);
-  color: #3b82f6;
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: rgba(161, 161, 170, 0.15);
+  color: #d4d4d8;
+  border: 1px solid rgba(161, 161, 170, 0.3);
 }
 
 .status-badge.status-sma_1,
@@ -141,9 +141,9 @@
 .status-badge.status-closed,
 .status-badge.status-paid_off,
 .status-badge.status-foreclosed {
-  background: rgba(139, 152, 172, 0.15);
-  color: #8b98ac;
-  border: 1px solid rgba(139, 152, 172, 0.3);
+  background: rgba(156, 156, 156, 0.15);
+  color: #9c9c9c;
+  border: 1px solid rgba(156, 156, 156, 0.3);
 }
 
 /* Score Tags */
@@ -171,8 +171,8 @@
 
 /* Credit Assessment Card */
 .credit-assessment-card {
-  background: #141d2b;
-  border: 1px solid #28374d;
+  background: #202020;
+  border: 1px solid #3a3a3a;
   border-radius: 12px;
   padding: 20px;
   margin-top: 16px;
@@ -195,7 +195,7 @@
   margin: 0;
   font-size: 16px;
   font-weight: 700;
-  color: #f1f5f9;
+  color: #f4f4f5;
 }
 
 .cac-subtitle {
@@ -204,7 +204,7 @@
 }
 
 .cac-icon {
-  color: #3b82f6;
+  color: #d4d4d8;
 }
 
 .cac-decision-badge {
@@ -238,7 +238,7 @@
   grid-template-columns: 140px 1fr;
   gap: 24px;
   align-items: center;
-  background: #0d141e;
+  background: #161616;
   padding: 16px 20px;
   border-radius: 10px;
   margin-bottom: 16px;
@@ -268,7 +268,7 @@
 
 .cac-meter-bar {
   height: 12px;
-  background: #1e293b;
+  background: #18181b;
   border-radius: 6px;
   overflow: hidden;
 }
@@ -294,7 +294,7 @@
 }
 
 .cac-detail-item {
-  background: #0d141e;
+  background: #161616;
   padding: 12px 16px;
   border-radius: 8px;
   display: flex;
@@ -312,20 +312,20 @@
 .cac-detail-value {
   font-size: 15px;
   font-weight: 600;
-  color: #e2e8f0;
+  color: #e4e4e7;
 }
 .cac-detail-value.highlight {
-  color: #3b82f6;
+  color: #d4d4d8;
   font-size: 18px;
 }
 
 .cac-reason {
   font-size: 13px;
-  color: #cbd5e1;
+  color: #d4d4d8;
   background: rgba(255, 255, 255, 0.03);
   padding: 10px 14px;
   border-radius: 6px;
-  border-left: 3px solid #3b82f6;
+  border-left: 3px solid #d4d4d8;
 }
 
 /* Disbursement Saga Timeline */
@@ -348,8 +348,8 @@
 
 .saga-status-tag {
   font-size: 11px;
-  background: rgba(36, 104, 215, 0.15);
-  color: #60a5fa;
+  background: rgba(161, 161, 170, 0.15);
+  color: #e4e4e7;
   padding: 3px 8px;
   border-radius: 4px;
 }
@@ -373,8 +373,8 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #17212f;
-  border: 2px solid #28374d;
+  background: #232323;
+  border: 2px solid #3a3a3a;
   display: grid;
   place-items: center;
   margin-bottom: 8px;
@@ -387,8 +387,8 @@
 }
 
 .saga-step-current .saga-step-indicator {
-  background: #1e3a8a;
-  border-color: #3b82f6;
+  background: #18181b;
+  border-color: #d4d4d8;
 }
 
 .saga-step-failed .saga-step-indicator {
@@ -401,7 +401,7 @@
 }
 
 .saga-icon.current {
-  color: #60a5fa;
+  color: #e4e4e7;
 }
 
 .saga-icon.failed {
@@ -412,13 +412,13 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #475569;
+  background: #52525b;
 }
 
 .saga-step-title {
   font-size: 12px;
   font-weight: 600;
-  color: #e2e8f0;
+  color: #e4e4e7;
   margin-bottom: 2px;
 }
 
@@ -467,8 +467,8 @@
 }
 
 .calc-group {
-  background: #0d141e;
-  border: 1px solid #1e293b;
+  background: #161616;
+  border: 1px solid #18181b;
   border-radius: 10px;
   padding: 16px 20px;
 }
@@ -486,22 +486,22 @@
   gap: 8px;
   font-size: 13px;
   font-weight: 600;
-  color: #cbd5e1;
+  color: #d4d4d8;
 }
 
 .calc-value-display {
   font-size: 18px;
   font-weight: 700;
-  color: #3b82f6;
+  color: #d4d4d8;
   font-family: monospace;
 }
 
 .calc-slider {
   width: 100%;
-  accent-color: #3b82f6;
+  accent-color: #d4d4d8;
   cursor: pointer;
   height: 6px;
-  background: #1e293b;
+  background: #18181b;
   border-radius: 4px;
 }
 
@@ -514,8 +514,8 @@
 }
 
 .calculator-results-card {
-  background: #141d2b;
-  border: 1px solid #28374d;
+  background: #202020;
+  border: 1px solid #3a3a3a;
   border-radius: 12px;
   padding: 24px;
   display: flex;
@@ -526,7 +526,7 @@
 .calc-metric-highlight {
   text-align: center;
   padding-bottom: 20px;
-  border-bottom: 1px solid #243042;
+  border-bottom: 1px solid #333333;
 }
 
 .calc-metric-label {
@@ -567,7 +567,7 @@
   font-weight: 700;
   font-size: 15px;
   padding-top: 8px;
-  border-top: 1px dashed #243042;
+  border-top: 1px dashed #333333;
 }
 
 .calc-ratio-container {
@@ -590,7 +590,7 @@
 }
 
 .ratio-fill-principal {
-  background: #3b82f6;
+  background: #d4d4d8;
   height: 100%;
 }
 
@@ -608,7 +608,7 @@
 }
 
 .kpi-card {
-  background: #0f1621;
+  background: #181818;
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 18px 20px;
@@ -656,7 +656,7 @@
 }
 
 .bucket-card {
-  background: #0f1621;
+  background: #181818;
   border: 1px solid var(--border);
   border-top-width: 4px;
   border-radius: 10px;
@@ -706,19 +706,19 @@
 }
 
 .selected-row {
-  background: rgba(36, 104, 215, 0.15) !important;
+  background: rgba(161, 161, 170, 0.15) !important;
 }
 
 .collection-details-panel {
-  background: #141d2b;
-  border: 1px solid #28374d;
+  background: #202020;
+  border: 1px solid #3a3a3a;
   border-radius: 12px;
   padding: 20px;
 }
 
 .details-header {
   margin-bottom: 16px;
-  border-bottom: 1px solid #243042;
+  border-bottom: 1px solid #333333;
   padding-bottom: 12px;
 }
 
@@ -739,14 +739,14 @@
   flex-direction: column;
   gap: 12px;
   margin-bottom: 24px;
-  background: #0f1621;
+  background: #181818;
   padding: 16px;
   border-radius: 8px;
   border: 1px solid var(--border);
 }
 
 .add-note-form textarea {
-  background: #0a0e14;
+  background: #09090b;
   border: 1px solid var(--border);
   border-radius: 6px;
   color: #fff;
@@ -769,8 +769,8 @@
 }
 
 .note-card {
-  background: #0d141e;
-  border: 1px solid #1e293b;
+  background: #161616;
+  border: 1px solid #18181b;
   border-radius: 8px;
   padding: 12px 14px;
   display: flex;
@@ -787,8 +787,8 @@
 .note-action-badge {
   font-size: 10px;
   font-weight: 700;
-  background: rgba(59, 130, 246, 0.2);
-  color: #60a5fa;
+  background: rgba(161, 161, 170, 0.2);
+  color: #e4e4e7;
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -803,7 +803,7 @@
 
 .note-text {
   font-size: 13px;
-  color: #cbd5e1;
+  color: #d4d4d8;
   margin: 0;
   line-height: 1.4;
 }
@@ -845,7 +845,7 @@
 }
 
 .loan-metric-box {
-  background: #0f1621;
+  background: #181818;
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 16px;
@@ -876,7 +876,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
-  background: #0a0e14;
+  background: #09090b;
   padding: 14px 18px;
   border-radius: 8px;
 }
@@ -907,7 +907,7 @@
 
 .modal-description {
   font-size: 13px;
-  color: #94a3b8;
+  color: #a1a1aa;
   margin: 0;
 }
 
@@ -924,7 +924,7 @@
 
 .warning-banner p {
   margin: 4px 0 0;
-  color: #e2e8f0;
+  color: #e4e4e7;
 }
 
 .modal-actions {
@@ -957,88 +957,88 @@
    ============================================================================== */
 
 [data-theme="light"] .loans-page-container {
-  color: #0f172a;
+  color: #09090b;
 }
 
 [data-theme="light"] .loans-nav-tabs {
-  background: #f1f5f9 !important;
-  border-color: #e2e8f0 !important;
+  background: #f4f4f5 !important;
+  border-color: #e4e4e7 !important;
 }
 
 [data-theme="light"] .loans-nav-tabs .tab-btn {
-  color: #64748b !important;
+  color: #71717a !important;
 }
 
 [data-theme="light"] .loans-nav-tabs .tab-btn:hover {
   background: #ffffff !important;
-  color: #0f172a !important;
+  color: #09090b !important;
 }
 
 [data-theme="light"] .loans-nav-tabs .tab-btn.active {
-  background: #2563eb !important;
-  border-color: #3b82f6 !important;
+  background: #18181b !important;
+  border-color: #d4d4d8 !important;
   color: #ffffff !important;
 }
 
 [data-theme="light"] .search-box {
   background: #ffffff !important;
-  border-color: #cbd5e1 !important;
+  border-color: #d4d4d8 !important;
 }
 
 [data-theme="light"] .search-box input {
-  color: #0f172a !important;
+  color: #09090b !important;
 }
 
 [data-theme="light"] .search-icon {
-  color: #64748b !important;
+  color: #71717a !important;
 }
 
 [data-theme="light"] .filter-group label {
-  color: #334155 !important;
+  color: #3f3f46 !important;
 }
 
 [data-theme="light"] .filter-group select {
   background: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  color: #0f172a !important;
+  border-color: #d4d4d8 !important;
+  color: #09090b !important;
 }
 
 /* EMI Calculator */
 [data-theme="light"] .calc-group {
   background: #ffffff !important;
-  border-color: #e2e8f0 !important;
+  border-color: #e4e4e7 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
 }
 
 [data-theme="light"] .calc-header label {
-  color: #0f172a !important;
+  color: #09090b !important;
 }
 
 [data-theme="light"] .calc-value-display {
-  color: #2563eb !important;
+  color: #18181b !important;
 }
 
 [data-theme="light"] .calc-slider {
-  background: #e2e8f0 !important;
+  background: #e4e4e7 !important;
 }
 
 [data-theme="light"] .slider-ticks {
-  color: #64748b !important;
+  color: #71717a !important;
 }
 
 [data-theme="light"] .calculator-results-card {
   background: #ffffff !important;
-  border-color: #e2e8f0 !important;
+  border-color: #e4e4e7 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
 }
 
 [data-theme="light"] .calc-metric-highlight {
-  border-bottom-color: #e2e8f0 !important;
+  border-bottom-color: #e4e4e7 !important;
 }
 
 [data-theme="light"] .calc-metric-label,
 [data-theme="light"] .calc-metric-sub {
-  color: #64748b !important;
+  color: #71717a !important;
 }
 
 [data-theme="light"] .calc-metric-amount {
@@ -1046,15 +1046,15 @@
 }
 
 [data-theme="light"] .breakdown-item span {
-  color: #475569 !important;
+  color: #52525b !important;
 }
 
 [data-theme="light"] .breakdown-item span.muted-label {
-  color: #64748b !important;
+  color: #71717a !important;
 }
 
 [data-theme="light"] .breakdown-value {
-  color: #0f172a !important;
+  color: #09090b !important;
 }
 
 [data-theme="light"] .breakdown-value.text-amber {
@@ -1062,151 +1062,151 @@
 }
 
 [data-theme="light"] .breakdown-value.text-primary {
-  color: #2563eb !important;
+  color: #18181b !important;
 }
 
 [data-theme="light"] .breakdown-item strong {
-  color: #0f172a !important;
+  color: #09090b !important;
 }
 
 [data-theme="light"] .breakdown-item.highlight {
-  border-top-color: #e2e8f0 !important;
+  border-top-color: #e4e4e7 !important;
 }
 
 [data-theme="light"] .calc-ratio-bar {
-  background: #e2e8f0 !important;
+  background: #e4e4e7 !important;
 }
 
 [data-theme="light"] .calc-ratio-header {
-  color: #64748b !important;
+  color: #71717a !important;
 }
 
 /* Credit Assessment Card */
 [data-theme="light"] .credit-assessment-card {
   background: #ffffff !important;
-  border-color: #e2e8f0 !important;
+  border-color: #e4e4e7 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
 }
 
 [data-theme="light"] .cac-title-wrap h4 {
-  color: #0f172a !important;
+  color: #09090b !important;
 }
 
 [data-theme="light"] .cac-subtitle {
-  color: #64748b !important;
+  color: #71717a !important;
 }
 
 [data-theme="light"] .cac-score-section {
-  background: #f8fafc !important;
-  border: 1px solid #e2e8f0 !important;
+  background: #f9fafb !important;
+  border: 1px solid #e4e4e7 !important;
 }
 
 [data-theme="light"] .cac-score-range {
-  color: #64748b !important;
+  color: #71717a !important;
 }
 
 [data-theme="light"] .cac-meter-bar {
-  background: #e2e8f0 !important;
+  background: #e4e4e7 !important;
 }
 
 [data-theme="light"] .cac-meter-labels {
-  color: #64748b !important;
+  color: #71717a !important;
 }
 
 [data-theme="light"] .cac-detail-item {
-  background: #f8fafc !important;
-  border: 1px solid #e2e8f0 !important;
+  background: #f9fafb !important;
+  border: 1px solid #e4e4e7 !important;
 }
 
 [data-theme="light"] .cac-detail-label {
-  color: #64748b !important;
+  color: #71717a !important;
 }
 
 [data-theme="light"] .cac-detail-value {
-  color: #0f172a !important;
+  color: #09090b !important;
 }
 
 [data-theme="light"] .cac-reason {
-  background: #f1f5f9 !important;
-  color: #334155 !important;
-  border-left-color: #2563eb !important;
+  background: #f4f4f5 !important;
+  color: #3f3f46 !important;
+  border-left-color: #18181b !important;
 }
 
 /* Portfolio & NPA */
 [data-theme="light"] .kpi-card {
   background: #ffffff !important;
-  border-color: #e2e8f0 !important;
+  border-color: #e4e4e7 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
 }
 
 [data-theme="light"] .kpi-label,
 [data-theme="light"] .kpi-subtext {
-  color: #64748b !important;
+  color: #71717a !important;
 }
 
 [data-theme="light"] .kpi-value {
-  color: #0f172a !important;
+  color: #09090b !important;
 }
 
 [data-theme="light"] .bucket-card {
   background: #ffffff !important;
-  border-color: #e2e8f0 !important;
+  border-color: #e4e4e7 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
 }
 
 [data-theme="light"] .bucket-amount {
-  color: #0f172a !important;
+  color: #09090b !important;
 }
 
 [data-theme="light"] .bucket-meta {
-  color: #64748b !important;
+  color: #71717a !important;
 }
 
 /* Collections */
 [data-theme="light"] .collection-details-panel {
   background: #ffffff !important;
-  border-color: #e2e8f0 !important;
+  border-color: #e4e4e7 !important;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
 }
 
 [data-theme="light"] .collection-details-panel .empty-state p {
-  color: #64748b !important;
+  color: #71717a !important;
 }
 
 [data-theme="light"] .details-header h3 {
-  color: #0f172a !important;
+  color: #09090b !important;
 }
 
 [data-theme="light"] .details-header {
-  border-bottom-color: #e2e8f0 !important;
+  border-bottom-color: #e4e4e7 !important;
 }
 
 [data-theme="light"] .details-meta {
-  color: #64748b !important;
+  color: #71717a !important;
 }
 
 [data-theme="light"] .add-note-form {
-  background: #f8fafc !important;
-  border-color: #e2e8f0 !important;
+  background: #f9fafb !important;
+  border-color: #e4e4e7 !important;
 }
 
 [data-theme="light"] .add-note-form textarea {
   background: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  color: #0f172a !important;
+  border-color: #d4d4d8 !important;
+  color: #09090b !important;
 }
 
 [data-theme="light"] .note-card {
-  background: #f8fafc !important;
-  border-color: #e2e8f0 !important;
+  background: #f9fafb !important;
+  border-color: #e4e4e7 !important;
 }
 
 [data-theme="light"] .note-text {
-  color: #0f172a !important;
+  color: #09090b !important;
 }
 
 [data-theme="light"] .note-author {
-  color: #64748b !important;
+  color: #71717a !important;
 }
 
 /* Manager Elevation & Maker-Checker Banner */
@@ -1239,7 +1239,7 @@
 .meb-content p {
   margin: 3px 0 0;
   font-size: 12px;
-  color: #cbd5e1;
+  color: #d4d4d8;
 }
 
 .meb-content code {

@@ -154,7 +154,7 @@ export function AccountList() {
                 left: "10px",
                 top: "50%",
                 transform: "translateY(-50%)",
-                color: "var(--text-muted, #94a3b8)",
+                color: "var(--text-muted, #a1a1aa)",
               }}
             />
             <input

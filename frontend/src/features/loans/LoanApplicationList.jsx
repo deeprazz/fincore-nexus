@@ -234,10 +234,10 @@ export function LoanApplicationList({ className = "" }) {
                         APP-{String(app.id).replace(/-/g, "").slice(0, 8).toUpperCase()}
                       </td>
                       <td className="customer-cell">
-                        <strong style={{ color: "var(--text-primary, #edf3fb)", fontSize: "13px", display: "block" }}>
+                        <strong style={{ color: "var(--text-primary, #dcdcdc)", fontSize: "13px", display: "block" }}>
                           {cust?.name || "Customer"}
                         </strong>
-                        <small style={{ color: "var(--text-secondary, #8fa3bd)", fontSize: "11px", display: "block" }}>
+                        <small style={{ color: "var(--text-secondary, #a6a6a6)", fontSize: "11px", display: "block" }}>
                           {cust?.email || (app.customerId ? `CUST-${String(app.customerId).replace(/-/g, "").slice(0, 8).toUpperCase()}` : "N/A")}
                         </small>
                         <div style={{ display: "flex", gap: "6px", alignItems: "center", marginTop: "3px" }}>
@@ -245,7 +245,7 @@ export function LoanApplicationList({ className = "" }) {
                             KYC: {cust?.kycStatus || "PENDING"}
                           </span>
                           {cust?.phoneNumber && (
-                            <span style={{ fontSize: "10px", color: "var(--text-muted, #6f829b)" }}>
+                            <span style={{ fontSize: "10px", color: "var(--text-muted, #858585)" }}>
                               {cust.phoneNumber}
                             </span>
                           )}
@@ -255,11 +255,11 @@ export function LoanApplicationList({ className = "" }) {
                         <strong style={{ color: "#10b981", fontSize: "12px", display: "block" }}>
                           {app.annualIncome ? money(app.annualIncome) + "/yr" : "—"}
                         </strong>
-                        <small style={{ color: "var(--text-secondary, #8fa3bd)", fontSize: "11px", display: "block" }}>
+                        <small style={{ color: "var(--text-secondary, #a6a6a6)", fontSize: "11px", display: "block" }}>
                           {app.employmentType ? String(app.employmentType).replace(/_/g, " ") : "Salaried"}
                         </small>
                         {app.purpose && (
-                          <small style={{ color: "var(--text-muted, #6f829b)", fontSize: "10px", display: "block" }}>
+                          <small style={{ color: "var(--text-muted, #858585)", fontSize: "10px", display: "block" }}>
                             {app.purpose}
                           </small>
                         )}
@@ -385,17 +385,17 @@ export function LoanApplicationList({ className = "" }) {
           return (
             <div style={{ display: "grid", gap: "16px" }}>
               {/* Applicant Profile Card */}
-              <div style={{ padding: "14px 16px", borderRadius: "8px", background: "var(--card-bg, #0d141e)", border: "1px solid var(--border-color, #283446)" }}>
+              <div style={{ padding: "14px 16px", borderRadius: "8px", background: "var(--card-bg, #161616)", border: "1px solid var(--border-color, #27272a)" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                    <div style={{ width: "36px", height: "36px", borderRadius: "50%", background: "#1e293b", display: "flex", alignItems: "center", justifyContent: "center", color: "#60a5fa", fontWeight: 700 }}>
+                    <div style={{ width: "36px", height: "36px", borderRadius: "50%", background: "#18181b", display: "flex", alignItems: "center", justifyContent: "center", color: "#e4e4e7", fontWeight: 700 }}>
                       {(cust?.name || "C")[0].toUpperCase()}
                     </div>
                     <div>
-                      <h4 style={{ margin: 0, fontSize: "15px", color: "var(--text-primary, #edf3fb)" }}>
+                      <h4 style={{ margin: 0, fontSize: "15px", color: "var(--text-primary, #dcdcdc)" }}>
                         {cust?.name || "Customer Information"}
                       </h4>
-                      <small style={{ color: "var(--text-secondary, #8fa3bd)" }}>
+                      <small style={{ color: "var(--text-secondary, #a6a6a6)" }}>
                         Customer ID: {selectedDossierApp.customerId}
                       </small>
                     </div>
@@ -405,30 +405,30 @@ export function LoanApplicationList({ className = "" }) {
                   </span>
                 </div>
 
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", fontSize: "12px", borderTop: "1px solid var(--border-color, #1e293b)", paddingTop: "10px" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", fontSize: "12px", borderTop: "1px solid var(--border-color, #18181b)", paddingTop: "10px" }}>
                   <div>
-                    <span style={{ color: "var(--text-muted, #6f829b)" }}>Email: </span>
-                    <strong style={{ color: "var(--text-primary, #edf3fb)" }}>{cust?.email || "—"}</strong>
+                    <span style={{ color: "var(--text-muted, #858585)" }}>Email: </span>
+                    <strong style={{ color: "var(--text-primary, #dcdcdc)" }}>{cust?.email || "—"}</strong>
                   </div>
                   <div>
-                    <span style={{ color: "var(--text-muted, #6f829b)" }}>Phone: </span>
-                    <strong style={{ color: "var(--text-primary, #edf3fb)" }}>{cust?.phoneNumber || "—"}</strong>
+                    <span style={{ color: "var(--text-muted, #858585)" }}>Phone: </span>
+                    <strong style={{ color: "var(--text-primary, #dcdcdc)" }}>{cust?.phoneNumber || "—"}</strong>
                   </div>
                   <div>
-                    <span style={{ color: "var(--text-muted, #6f829b)" }}>PAN: </span>
-                    <strong style={{ color: "var(--text-primary, #edf3fb)", fontFamily: "monospace" }}>{cust?.panNumber || "—"}</strong>
+                    <span style={{ color: "var(--text-muted, #858585)" }}>PAN: </span>
+                    <strong style={{ color: "var(--text-primary, #dcdcdc)", fontFamily: "monospace" }}>{cust?.panNumber || "—"}</strong>
                   </div>
                   <div>
-                    <span style={{ color: "var(--text-muted, #6f829b)" }}>Aadhaar: </span>
-                    <strong style={{ color: "var(--text-primary, #edf3fb)", fontFamily: "monospace" }}>{cust?.aadhaarNumber ? `XXXX-XXXX-${cust.aadhaarNumber.slice(-4)}` : "—"}</strong>
+                    <span style={{ color: "var(--text-muted, #858585)" }}>Aadhaar: </span>
+                    <strong style={{ color: "var(--text-primary, #dcdcdc)", fontFamily: "monospace" }}>{cust?.aadhaarNumber ? `XXXX-XXXX-${cust.aadhaarNumber.slice(-4)}` : "—"}</strong>
                   </div>
                 </div>
               </div>
 
               {/* Financial & Underwriting Metrics */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
-                <div style={{ padding: "12px", borderRadius: "8px", background: "var(--card-bg, #0d141e)", border: "1px solid var(--border-color, #283446)" }}>
-                  <span style={{ fontSize: "11px", color: "var(--text-muted, #6f829b)", display: "block" }}>FINANCIAL PROFILE</span>
+                <div style={{ padding: "12px", borderRadius: "8px", background: "var(--card-bg, #161616)", border: "1px solid var(--border-color, #27272a)" }}>
+                  <span style={{ fontSize: "11px", color: "var(--text-muted, #858585)", display: "block" }}>FINANCIAL PROFILE</span>
                   <div style={{ marginTop: "6px", display: "grid", gap: "4px", fontSize: "12px" }}>
                     <div>Annual Income: <strong style={{ color: "#10b981" }}>{money(selectedDossierApp.annualIncome || 0)}</strong></div>
                     <div>Employment: <strong>{String(selectedDossierApp.employmentType || "SALARIED").replace(/_/g, " ")}</strong></div>
@@ -437,8 +437,8 @@ export function LoanApplicationList({ className = "" }) {
                   </div>
                 </div>
 
-                <div style={{ padding: "12px", borderRadius: "8px", background: "var(--card-bg, #0d141e)", border: "1px solid var(--border-color, #283446)" }}>
-                  <span style={{ fontSize: "11px", color: "var(--text-muted, #6f829b)", display: "block" }}>CREDIT & RISK EVALUATION</span>
+                <div style={{ padding: "12px", borderRadius: "8px", background: "var(--card-bg, #161616)", border: "1px solid var(--border-color, #27272a)" }}>
+                  <span style={{ fontSize: "11px", color: "var(--text-muted, #858585)", display: "block" }}>CREDIT & RISK EVALUATION</span>
                   <div style={{ marginTop: "6px", display: "grid", gap: "4px", fontSize: "12px" }}>
                     <div>Bureau Score: <strong style={{ color: score >= 700 ? "#10b981" : "#f59e0b" }}>{score} / 900</strong></div>
                     <div>Risk Category: <strong>{score >= 700 ? "Prime (Tier 1)" : score >= 600 ? "Standard (Tier 2)" : "Subprime"}</strong></div>
@@ -449,19 +449,19 @@ export function LoanApplicationList({ className = "" }) {
               </div>
 
               {/* Facility Terms */}
-              <div style={{ padding: "12px", borderRadius: "8px", background: "rgba(96, 165, 250, 0.08)", border: "1px solid rgba(96, 165, 250, 0.2)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <div style={{ padding: "12px", borderRadius: "8px", background: "rgba(212, 212, 216, 0.08)", border: "1px solid rgba(212, 212, 216, 0.2)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div>
-                  <span style={{ fontSize: "10px", color: "#93c5fd", display: "block" }}>REQUESTED CREDIT FACILITY</span>
-                  <strong style={{ fontSize: "18px", color: "#60a5fa" }}>{money(selectedDossierApp.requestedAmount)}</strong>
+                  <span style={{ fontSize: "10px", color: "#a1a1aa", display: "block" }}>REQUESTED CREDIT FACILITY</span>
+                  <strong style={{ fontSize: "18px", color: "#e4e4e7" }}>{money(selectedDossierApp.requestedAmount)}</strong>
                 </div>
                 <div style={{ textAlign: "right" }}>
-                  <span style={{ fontSize: "10px", color: "#93c5fd", display: "block" }}>SANCTIONED TENURE</span>
-                  <strong style={{ fontSize: "15px", color: "var(--text-primary, #edf3fb)" }}>{selectedDossierApp.tenureMonths} Months</strong>
+                  <span style={{ fontSize: "10px", color: "#a1a1aa", display: "block" }}>SANCTIONED TENURE</span>
+                  <strong style={{ fontSize: "15px", color: "var(--text-primary, #dcdcdc)" }}>{selectedDossierApp.tenureMonths} Months</strong>
                 </div>
               </div>
 
               {/* Maker Info */}
-              <div style={{ fontSize: "11px", color: "var(--text-secondary, #8fa3bd)", display: "flex", justifyContent: "space-between" }}>
+              <div style={{ fontSize: "11px", color: "var(--text-secondary, #a6a6a6)", display: "flex", justifyContent: "space-between" }}>
                 <span>Originated By (Maker): <strong>{selectedDossierApp.createdBy || "Customer Portal"}</strong></span>
                 <span>Submitted: <strong>{formatDateTime(selectedDossierApp.createdAt)}</strong></span>
               </div>

@@ -62,7 +62,7 @@ export function NpaPanel({ portfolio: initialPortfolio, className = "" }) {
       key: "SMA_0",
       label: "SMA-0",
       sublabel: "1 - 30 Days Overdue",
-      color: "#3b82f6",
+      color: "#d4d4d8",
       badgeClass: "badge-sma0",
       icon: Layers,
     },

@@ -1,5 +1,5 @@
 import React from "react";
-import { Activity, Menu, X } from "lucide-react";
+import { Landmark, Menu, X } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import NotificationBell from "../../features/notifications/NotificationBell";
 import ThemeToggle from "../ui/ThemeToggle";
@@ -12,7 +12,7 @@ export function Topbar({ sidebarOpen, setSidebarOpen, role = "TELLER" }) {
       <header className="customer-topbar">
         <div className="customer-brand">
           <div className="customer-brand-mark">
-            <Activity size={20} />
+            <Landmark size={20} />
           </div>
           <div>
             <strong>FinCore</strong>
@@ -56,7 +56,7 @@ export function Topbar({ sidebarOpen, setSidebarOpen, role = "TELLER" }) {
 
       <div className="brand">
         <div className="brand-mark">
-          <Activity size={22} />
+          <Landmark size={22} />
         </div>
         <div>
           <div className="brand-name">FinCore Nexus</div>

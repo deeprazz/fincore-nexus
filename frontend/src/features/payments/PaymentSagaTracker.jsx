@@ -371,7 +371,7 @@ export default function PaymentSagaTracker({
             {isSettled ? (
               <CheckCircle2 size={20} style={{ color: "#10b981" }} />
             ) : isNeftPending ? (
-              <Clock size={20} style={{ color: "#3b82f6" }} />
+              <Clock size={20} style={{ color: "#d4d4d8" }} />
             ) : isPendingReview ? (
               <ShieldAlert size={20} style={{ color: "#f59e0b" }} />
             ) : isReversed ? (
@@ -379,7 +379,7 @@ export default function PaymentSagaTracker({
             ) : isFailed ? (
               <XCircle size={20} style={{ color: "#ef4444" }} />
             ) : (
-              <Loader2 size={20} className="animate-spin" style={{ color: "#3b82f6" }} />
+              <Loader2 size={20} className="animate-spin" style={{ color: "#d4d4d8" }} />
             )}
           </div>
           <div>

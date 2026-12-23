@@ -323,7 +323,7 @@ export function TellerDashboard() {
             )}
           </div>
         ) : (
-          <p style={{ color: "var(--text-muted, #6b7280)" }}>
+          <p style={{ color: "var(--text-muted, #767676)" }}>
             No accounts found. Use the quick actions below to create accounts.
           </p>
         )}

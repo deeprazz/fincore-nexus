@@ -123,7 +123,7 @@ export function PortalDashboard() {
             <Link to="/portal/transfer" className="primary-button">
               Transfer Money
             </Link>
-            <Link to="/portal/loans" className="primary-button" style={{ background: "linear-gradient(135deg, #2563eb, #1d4ed8)" }}>
+            <Link to="/portal/loans" className="primary-button" >
               Apply for Loan
             </Link>
             <Link to="/portal/statements" className="secondary-button">
